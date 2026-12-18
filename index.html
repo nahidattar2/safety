@@ -426,7 +426,7 @@ async function exportRiskXlsx(asBlob){
  const lvF=c=>`IF(${c}="","",IF(${c}<=3,"منخفض جدا",IF(${c}<=6,"منخفض",IF(${c}<=13,"متوسط",IF(${c}<=20,"مرتفع","مرتفع جدا")))))`;
  D.risks.forEach((r,k)=>{const row=4+k;const s=score(+r.p,+r.i),s2=score(+r.p2,+r.i2);
   const vals=[r.code,r.site,r.desc,r.cause,r.owner,r.cat,r.effect,+r.p||null,+r.i||null,{formula:sc('H'+row,'I'+row),result:s||''},{formula:lvF('J'+row),result:level(s)},r.strat,r.plan,r.planOwner,+r.p2||null,+r.i2||null,{formula:sc('O'+row,'P'+row),result:s2||''},{formula:lvF('Q'+row),result:level(s2)},r.status];
-  vals.forEach((v,i)=>{const c=ws.getCell(row,i+1);c.value=v;c.alignment={wrapText:true,vertical:'top',horizontal:'right'};c.border={top:{style:'thin',color:{argb:'FFBBBBBB'}},bottom:{style:'thin',color:{argb:'FFBBBBBB'}},left:{style:'thin',color:{argb:'FFBBBBBB'}},right:{style:'thin',color:{argb:'FFBBBBBB'}}}});
+  vals.forEach((v,i)=>{const c=ws.getCell(row,i+1);c.value=v;c.alignment={wrapText:true,vertical:'middle',horizontal:'center'};c.border={top:{style:'thin',color:{argb:'FFBBBBBB'}},bottom:{style:'thin',color:{argb:'FFBBBBBB'}},left:{style:'thin',color:{argb:'FFBBBBBB'}},right:{style:'thin',color:{argb:'FFBBBBBB'}}}});
   [[11,s],[18,s2]].forEach(([ci,sv])=>{if(sv){const L=LC[level(sv)];ws.getCell(row,ci).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+L[0].slice(1).toUpperCase()}};ws.getCell(row,ci).font={bold:true,color:{argb:L[1]=='#fff'?'FFFFFFFF':'FF000000'}}}});
  });
  const last=Math.max(4,3+D.risks.length+30);
