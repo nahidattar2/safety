@@ -152,7 +152,7 @@ table.edit td{border:1px solid var(--line);padding:4px;vertical-align:top}
 .doc.a4{padding-bottom:56px!important}
 .doc.a4l{padding-bottom:48px!important}
 .doc.a4l .sig{left:26px}
-.doc.a4l .foot{right:26px}
+
 .sig span{color:#555;font-weight:600}
 .rh{background:#0F3D2E;border-bottom:4px solid #B08D57;margin:-34px -38px 16px;padding:14px 20px 12px;text-align:center;color:#fff}
 .a4l .rh{margin:-22px -26px 14px;padding:10px 20px 10px}
@@ -171,7 +171,7 @@ table.edit td{border:1px solid var(--line);padding:4px;vertical-align:top}
 .d3 .col{border-color:#bf8f00!important}
 .d3 .pg img{border-color:#bf8f00!important}
 .doc.a4l.flex{display:flex;flex-direction:column;min-height:794px}
-.foot{position:absolute;bottom:14px;right:38px;font-size:12px;color:#bf8f00;font-weight:700}
+.foot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#bf8f00;font-weight:700}
 .pre{white-space:pre-wrap;text-align:right}
 @media(max-width:700px){.top{padding:18px 10px;gap:8px}.top img{height:70px!important;width:auto;max-width:none}.top img#lgG{height:46px!important}.lsep{height:52px}.logos{gap:16px}.top h1{font-size:22px;white-space:nowrap}.top small{font-size:17px}.top .eng{font-size:12.5px}.top .eng b{font-size:15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:12px}.card h3{font-size:15px}.card p{font-size:12px}}
 @media print{
@@ -539,7 +539,7 @@ function fitScale(){const body=$('#ovbody');const w=body.clientWidth-32;document
 function preview(html,title,obj,kind,land){
  const ov=$('#ov');$('#ovbody').innerHTML=html.replace(/<div class="doc /g,'<div class="scaler"><div class="doc ').replace(/(<\/div>)(?=<div class="scaler"|$)/g,'$1</div>');
  // wrap properly
- const tmp=document.createElement('div');tmp.innerHTML=html;tmp.querySelectorAll('.doc').forEach(d=>{if(!d.querySelector('.sig'))d.insertAdjacentHTML('beforeend',sigLine())});$('#ovbody').innerHTML='';[...tmp.children].forEach(d=>{const s=document.createElement('div');s.className='scaler';s.appendChild(d);$('#ovbody').appendChild(s)});
+ const tmp=document.createElement('div');tmp.innerHTML=html;tmp.querySelectorAll('.doc').forEach((d,i)=>{if(!d.querySelector('.sig'))d.insertAdjacentHTML('beforeend',sigLine());if(!d.querySelector('.foot'))d.insertAdjacentHTML('beforeend',`<div class="foot">الصفحة ${i+1}</div>`)});$('#ovbody').innerHTML='';[...tmp.children].forEach(d=>{const s=document.createElement('div');s.className='scaler';s.appendChild(d);$('#ovbody').appendChild(s)});
  ov.style.display='flex';
  const name=`${title} - ${(obj&&(obj.site||obj.location))||''} - ${today()}`.replace(/[\\/:*?"<>|]/g,'');
  const bar=$('#ovbar');bar.innerHTML='';
