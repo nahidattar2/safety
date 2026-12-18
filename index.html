@@ -147,9 +147,12 @@ table.edit td{border:1px solid var(--line);padding:4px;vertical-align:top}
 .d1 .fillcol h6{background:#fff;color:#c55a11}
 .fitc{flex:1;min-height:0;overflow:hidden;padding:12px 16px;font-weight:600;line-height:1.7;font-size:16px}
 .fitc .ln{padding-right:1.1em;text-indent:-1.1em}
-.sig{margin-top:12px;border-top:2px solid #B08D57;padding-top:8px;font-size:17px;font-weight:700;color:#0F3D2E;display:flex;justify-content:flex-end;gap:6px}
+.sig{position:absolute;bottom:10px;right:38px;border-top:2px solid #B08D57;padding-top:5px;font-size:15px;font-weight:700;color:#0F3D2E;display:flex;gap:6px}
+.doc.a4{padding-bottom:56px!important}
+.doc.a4l{padding-bottom:48px!important}
+.doc.a4l .sig{right:26px}
 .sig span{color:#555;font-weight:600}
-.foot{position:absolute;bottom:12px;left:38px;font-size:12px;color:#bf8f00;font-weight:700}
+.foot{position:absolute;bottom:14px;left:38px;font-size:12px;color:#bf8f00;font-weight:700}
 .pre{white-space:pre-wrap;text-align:right}
 @media(max-width:700px){.top{padding:18px 10px;gap:8px}.top img{height:70px!important;width:auto;max-width:none}.top img#lgG{height:46px!important}.lsep{height:52px}.logos{gap:16px}.top h1{font-size:22px;white-space:nowrap}.top small{font-size:17px}.top .eng{font-size:12.5px}.top .eng b{font-size:15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:12px}.card h3{font-size:15px}.card p{font-size:12px}}
 @media print{
@@ -516,7 +519,7 @@ function fitScale(){const body=$('#ovbody');const w=body.clientWidth-32;document
 function preview(html,title,obj,kind,land){
  const ov=$('#ov');$('#ovbody').innerHTML=html.replace(/<div class="doc /g,'<div class="scaler"><div class="doc ').replace(/(<\/div>)(?=<div class="scaler"|$)/g,'$1</div>');
  // wrap properly
- const tmp=document.createElement('div');tmp.innerHTML=html;$('#ovbody').innerHTML='';[...tmp.children].forEach(d=>{const s=document.createElement('div');s.className='scaler';s.appendChild(d);$('#ovbody').appendChild(s)});
+ const tmp=document.createElement('div');tmp.innerHTML=html;tmp.querySelectorAll('.doc').forEach(d=>{if(!d.querySelector('.sig'))d.insertAdjacentHTML('beforeend',sigLine())});$('#ovbody').innerHTML='';[...tmp.children].forEach(d=>{const s=document.createElement('div');s.className='scaler';s.appendChild(d);$('#ovbody').appendChild(s)});
  ov.style.display='flex';
  const name=`${title} - ${(obj&&(obj.site||obj.location))||''} - ${today()}`.replace(/[\\/:*?"<>|]/g,'');
  const bar=$('#ovbar');bar.innerHTML='';
