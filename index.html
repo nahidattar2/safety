@@ -118,7 +118,8 @@ table.edit td{border:1px solid var(--line);padding:4px;vertical-align:top}
 .dt .it{text-align:right;font-weight:700}
 .ph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .ph figure{margin:0;border:1px solid #70ad47;padding:4px}
-.ph img{width:100%;height:250px;object-fit:cover;display:block}
+.ph img{width:100%;height:100%;min-height:0;object-fit:cover;display:block;flex:1}
+.ph figure{display:flex;flex-direction:column;min-height:0}
 .ph figcaption{font-size:14px;text-align:center}
 .d2 .tt{color:#e00;font-size:34px;font-weight:700}
 .d2 .gb td,.d2 .gb th{border:1px solid #bf8f00}
@@ -152,6 +153,23 @@ table.edit td{border:1px solid var(--line);padding:4px;vertical-align:top}
 .doc.a4l{padding-bottom:48px!important}
 .doc.a4l .sig{right:26px}
 .sig span{color:#555;font-weight:600}
+.rh{background:#0F3D2E;border-bottom:4px solid #B08D57;margin:-34px -38px 16px;padding:14px 20px 12px;text-align:center;color:#fff}
+.a4l .rh{margin:-22px -26px 14px;padding:10px 20px 10px}
+.rl{display:flex;justify-content:center;align-items:center;gap:22px;margin-bottom:6px}
+.rd{height:70px}.rg{height:46px}.rs{width:1.5px;height:52px;background:#B08D5799}
+.a4l .rd{height:56px}.a4l .rg{height:38px}.a4l .rs{height:42px}
+.rt{font-size:28px;font-weight:800;line-height:1.25}
+.a4l .rt{font-size:25px}
+.d2.a4l .dt td,.d2.a4l .dt th{padding:3px 5px}
+.rsub{color:#D9C18F;font-size:15px;font-weight:700}
+.grow{flex:1;min-height:0;display:flex;flex-direction:column}
+.grow>table{flex:1;height:100%}
+.dt td,.dt th{border-color:#bf8f00!important}
+.vert{background:#f2f2f2!important}
+.ph figure{border-color:#bf8f00!important}
+.d3 .col{border-color:#bf8f00!important}
+.d3 .pg img{border-color:#bf8f00!important}
+.doc.a4l.flex{display:flex;flex-direction:column;min-height:794px}
 .foot{position:absolute;bottom:14px;left:38px;font-size:12px;color:#bf8f00;font-weight:700}
 .pre{white-space:pre-wrap;text-align:right}
 @media(max-width:700px){.top{padding:18px 10px;gap:8px}.top img{height:70px!important;width:auto;max-width:none}.top img#lgG{height:46px!important}.lsep{height:52px}.logos{gap:16px}.top h1{font-size:22px;white-space:nowrap}.top small{font-size:17px}.top .eng{font-size:12.5px}.top .eng b{font-size:15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:12px}.card h3{font-size:15px}.card p{font-size:12px}}
@@ -164,7 +182,7 @@ table.edit td{border:1px solid var(--line);padding:4px;vertical-align:top}
   .doc{box-shadow:none;margin:0;page-break-after:always;transform:none!important}
   .doc.a4{height:1121px;min-height:0}
   .doc.a4l{height:792px}
-  .doc.a4l.d2{height:auto;min-height:0}
+  .doc.a4l.d2{height:auto;min-height:792px}
   @page{margin:0}
   .scaler{transform:none!important;height:auto!important;width:auto!important;margin:0!important}
 }
@@ -332,11 +350,11 @@ function docAssess(a){
  const rowsFor=grp=>{let rows='';grp.forEach(si=>{const [sec,items]=SECTIONS[si];items.forEach((it,ii)=>{const k=si+'_'+ii,v=a.ans[k];const [o1,o2]=ORDER(it);
   const mk=o=>v==o?`<span class="chk ${o==it[2]?'xb':'x'}">✓</span>`:'<span class="chk"></span>';
   rows+=`<tr>${ii==0?`<td class="vert" rowspan="${items.length}">${sec}</td>`:''}<td class="it">${it[0]}</td><td style="width:28px">${mk(o1)}</td><td style="width:82px;font-weight:700;white-space:nowrap">${o1}</td><td style="width:28px">${mk(o2)}</td><td style="width:118px;font-weight:700;white-space:nowrap">${o2}</td><td style="width:180px;font-size:13px;text-align:right">${esc(a.notes[k]||'')}</td></tr>`})});return rows};
- const head=`<div class="dh"><img class="d" src="${IMG.DALLAH}"><div class="tt">استمارة تقييم السلامة</div><img class="s" src="${IMG.GSC}"></div>`;
- let p1=`<div class="doc a4 d1">${head}<table class="dt" style="margin-bottom:8px"><tr><td class="lb">رقم الزيارة</td><td class="lb">تاريخ الزيارة</td><td class="lb">الموقع</td></tr><tr><td>${esc(a.visitNo)}</td><td>${esc(a.visitDate)}</td><td>${esc(a.site)}</td></tr></table>
- <table class="dt">${rowsFor([0,1])}</table><div class="foot">الصفحة 1</div></div><div class="doc a4 d1 flex">${head}<table class="dt">${rowsFor([2,3,4])}</table>${fillBox([['التوصيات',a.recs]],'#70ad47')}${sigLine()}<div class="foot">الصفحة 2</div></div>`;
+ const head=`${hdr('استمارة تقييم السلامة')}`;
+ let p1=`<div class="doc a4 d1 flex">${head}<table class="dt" style="margin-bottom:8px"><tr><td class="lb">رقم الزيارة</td><td class="lb">تاريخ الزيارة</td><td class="lb">الموقع</td></tr><tr><td>${esc(a.visitNo)}</td><td>${esc(a.visitDate)}</td><td>${esc(a.site)}</td></tr></table>
+ <div class="grow"><table class="dt">${rowsFor([0,1])}</table></div><div class="foot">الصفحة 1</div></div><div class="doc a4 d1 flex">${head}<div class="grow" style="flex:0 1 auto"><table class="dt">${rowsFor([2,3,4])}</table></div>${fillBox([['التوصيات',a.recs]])}${sigLine()}<div class="foot">الصفحة 2</div></div>`;
  let p2='';
- for(let i=0;i<a.photos.length;i+=6){p2+=`<div class="doc a4 d1">${head}<table class="dt"><tr><td class="lb">المرفقات المصورة — ${esc(a.site)} — ${esc(a.visitDate)}</td></tr></table><div class="ph">${a.photos.slice(i,i+6).map((p,j)=>`<figure><img src="${p}"><figcaption>صورة ${i+j+1}</figcaption></figure>`).join('')}</div></div>`}
+ for(let i=0;i<a.photos.length;i+=6){p2+=`<div class="doc a4 d1 flex">${head}<table class="dt"><tr><td class="lb">المرفقات المصورة — ${esc(a.site)} — ${esc(a.visitDate)}</td></tr></table><div class="ph" style="flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)">${a.photos.slice(i,i+6).map((p,j)=>`<figure><img src="${p}"><figcaption>صورة ${i+j+1}</figcaption></figure>`).join('')}</div></div>`}
  if(!a.photos.length)p2=`<div class="doc a4 d1">${head}<table class="dt"><tr><td class="lb">المرفقات المصورة</td></tr><tr><td style="height:400px"></td></tr></table></div>`;
  return p1+p2;
 }
@@ -387,8 +405,8 @@ async function aiSuggestRisks(){const site=prompt('اسم الموقع أو ال
  if(!out)return;try{const arr=JSON.parse(out.replace(/```json|```/g,'').trim());let n=D.risks.length;arr.forEach(r=>D.risks.push({...newRisk(),...r,p:+r.p,i:+r.i,site,code:'R-'+String(++n).padStart(3,'0'),fromAI:true}));await persist();openRisks();toast('أُضيفت مقترحات — راجعيها وعدّليها ✓')}catch(e){toast('جرّبي مرة أخرى')}}
 function docRegister(){
  const rows=D.risks.map((r,i)=>{const s=score(+r.p,+r.i),s2=score(+r.p2,+r.i2);return`<tr><td>${i+1}</td><td>${esc(r.code)}</td><td>${esc(r.site)}</td><td class="pre">${esc(r.desc)}</td><td class="pre">${esc(r.cause)}</td><td>${esc(r.owner)}</td><td>${esc(r.cat)}</td><td>${r.p||''}</td><td>${r.i||''}</td><td style="background:${s?LC[level(s)][0]:''}">${s} ${level(s)}</td><td>${esc(r.strat)}</td><td class="pre">${esc(r.plan)}</td><td style="background:${s2?LC[level(s2)][0]:''}">${s2} ${level(s2)}</td><td>${esc(r.status)}</td></tr>`}).join('');
- return`<div class="doc a4l d2" style="height:auto;min-height:794px"><div class="dh"><img class="d" src="${IMG.DALLAH}" style="height:80px"><div class="tt">سجل المخاطر</div><img class="s" src="${IMG.GSC}"></div>
- <table class="dt gb" style="font-size:12.5px"><tr class="gl"><th>#</th><th>الرمز</th><th>الموقع</th><th>وصف الخطر</th><th>سبب الخطر</th><th>مالك الخطر</th><th>التصنيف</th><th>الاحتمالية</th><th>الأثر</th><th>التقييم</th><th>الاستراتيجية</th><th>خطة المعالجة</th><th>الخطر المتبقي</th><th>الحالة</th></tr>${rows||'<tr><td colspan="14" style="height:60px">لا توجد مخاطر</td></tr>'}</table>${sigLine()}</div>`;
+ return`<div class="doc a4l d2 flex" style="height:auto">${hdr('سجل المخاطر')}
+ <div class="grow"><table class="dt gb" style="font-size:12.5px"><tr class="gl"><th>#</th><th>الرمز</th><th>الموقع</th><th>وصف الخطر</th><th>سبب الخطر</th><th>مالك الخطر</th><th>التصنيف</th><th>الاحتمالية</th><th>الأثر</th><th>التقييم</th><th>الاستراتيجية</th><th>خطة المعالجة</th><th>الخطر المتبقي</th><th>الحالة</th></tr>${rows||'<tr><td colspan="14" style="height:60px">لا توجد مخاطر</td></tr>'}</table></div>${sigLine()}</div>`;
 }
 async function exportRiskXlsx(asBlob){
  const wb=new ExcelJS.Workbook();const ws=wb.addWorksheet('سجل المخاطر',{views:[{rightToLeft:true,state:'frozen',ySplit:3}]});
@@ -452,18 +470,18 @@ function miniMatrix(x){if(!x)return'';let h='<table class="dt gb mx" style="font
 function docReport(r){
  const rs=reportRisks(r);const cnt=s=>rs.filter(x=>(x.status||'نشط')==s).length;
  const top=[...rs].sort((a,b)=>(score(+b.p,+b.i)||0)-(score(+a.p,+a.i)||0)).slice(0,3);
- const head=`<div class="dh"><img class="d" src="${IMG.DALLAH}"><div class="tt">تقرير المخاطر</div><img class="s" src="${IMG.GSC}"></div>`;
- let mx='<table class="dt gb mx"><tr><td colspan="5" class="gl">الاحتمال</td><td rowspan="2" class="gl">الأثر</td></tr><tr>'+[5,4,3,2,1].map(p=>`<td class="gl">${PL[p]} (${p})</td>`).join('')+'</tr>';
+ const head=`${hdr('تقرير المخاطر')}`;
+ let mx='<table class="dt gb mx" style="flex:1;height:100%"><tr><td colspan="5" class="gl">الاحتمال</td><td rowspan="2" class="gl">الأثر</td></tr><tr>'+[5,4,3,2,1].map(p=>`<td class="gl">${PL[p]} (${p})</td>`).join('')+'</tr>';
  [5,4,3,2,1].forEach(i=>{mx+='<tr>'+[5,4,3,2,1].map(p=>{const s=score(p,i),c=LC[level(s)];return`<td style="background:${c[0]};color:${c[1]}">${level(s)} ${s}</td>`}).join('')+`<td class="gl">${IL[i]} (${i})</td></tr>`});mx+='</table>';
  const resp=[['قبول','قبول المخاطرة كما هي دون اتخاذ أي إجراءات احتياطية أو رقابية كون الأثر في حال الوقوع ضئيل جدًا'],['تجنب','يتم إيقاف الأنشطة التي تؤدي إلى حدوث الخطر وتستخدم لكل المخاطر بدون تكلفة'],['تخفيف','تنفيذ إجراءات وقائية ورقابية لتخفيض احتمال حدوث الخطر وتقلل من أثره في حال وقوعه'],['نقل','نقل أثر المخاطرة إلى جهة أخرى كنقل المهمة المطلوبة لطرف ثالث يقوم بتنفيذ المهمة ويتحمل أخطارها'],['الاحتمالية','مقياس من 1 إلى 5، كلما اقترب من 5 كانت احتمالية وقوع الخطر أعلى'],['الأثر','مقياس من 1 إلى 5، كلما اقترب من 5 كان الأثر أشد عند وقوع الخطر'],['الدرجة','تُستخرج من مصفوفة الاحتمالية والأثر (21-25 مرتفع جدًا / 14-20 مرتفع / 7-13 متوسط / 4-6 منخفض / 1-3 منخفض جدًا)']];
- const p1=`<div class="doc a4 d2">${head}
+ const p1=`<div class="doc a4 d2 flex">${head}
  <table class="dt gb" style="margin-bottom:8px"><tr><td class="gl" style="width:90px">الملخص:</td><td style="text-align:right">${esc(r.summary)}</td></tr></table>
  <table class="dt gb" style="margin-bottom:8px"><tr><td class="gl" style="width:90px">المالك</td><td>${esc(r.owner)}</td><td class="gl" style="width:90px">الموقع</td><td>${esc(r.location)}</td></tr></table>
  <table class="dt gb" style="margin-bottom:8px"><tr><td class="gl">تاريخ البداية</td><td>${esc(r.start)}</td><td class="gl">تاريخ التحديث</td><td>${esc(r.date)}</td><td class="gl">عدد المخاطر الكلي في السجل</td><td style="font-weight:700">${rs.length}</td></tr></table>
  <table class="dt gb" style="margin-bottom:12px"><tr><td class="gl" style="width:90px">نطاق المخاطر</td><td>${esc(r.scope)}</td></tr></table>
  <div style="font-weight:700;margin-bottom:6px">استراتيجية تقييم المخاطر</div>
- <div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1"><div class="ttl">الاستجابة المطلوبة</div><table class="dt gb" style="font-size:13px">${resp.map(([a,b])=>`<tr><td class="gl" style="width:62px">${a}</td><td style="text-align:right">${b}</td></tr>`).join('')}</table></div>
- <div style="flex:1.25"><div class="ttl">مصفوفة تقييم المخاطر</div>${mx}</div></div>
+ <div style="display:flex;gap:10px;align-items:stretch;flex:1;min-height:0"><div class="grow"><div class="ttl">الاستجابة المطلوبة</div><table class="dt gb" style="font-size:13.5px">${resp.map(([a,b])=>`<tr><td class="gl" style="width:62px">${a}</td><td style="text-align:right">${b}</td></tr>`).join('')}</table></div>
+ <div class="grow" style="flex:1.25"><div class="ttl">مصفوفة تقييم المخاطر</div>${mx}</div></div>
  <div class="foot">الصفحة 1</div></div>`;
  const p2=`<div class="doc a4 d2 flex">${head}
  <div class="ttl" style="margin-bottom:8px">سجل المخاطر</div>
@@ -501,12 +519,13 @@ function openReady(id){
 function readyFromAssess(){const r=cur;const a=[...D.assess].reverse().find(x=>!r.site||x.site==r.site);if(!a){toast('لا توجد استمارة محفوظة لهذا الموقع');return}
  r.site=r.site||a.site;r.notes=findings(a).map(x=>'• '+x).join('\n');if(a.recs&&!r.recs)r.recs=a.recs;if(!r.photos.length)r.photos.push(...a.photos.slice(0,6));openReady(r);toast('تم الاستيراد ✓')}
 async function aiReadyRecs(){const r=cur;if(!r.notes.trim()){toast('اكتبي الملاحظات أولًا');return}const out=await ai(AI_SYS+`\n\nمن ملاحظات زيارة جاهزية الموقع «${r.site}» التالية، اكتب توصيات عملية، كل توصية في سطر يبدأ بـ «•»:\n${r.notes}`);if(out){r.recs=out;document.querySelector('[data-k=recs]').value=out}}
+const hdr=t=>`<div class="rh"><div class="rl"><img src="${IMG.DALLAH_W}" class="rd"><span class="rs"></span><img src="${IMG.GSC}" class="rg"></div><div class="rt">${t}</div><div class="rsub">الأمن والسلامة – شركة دلة لنقل الحجاج</div></div>`;
 const sigLine=()=>`<div class="sig"><span>معد التقرير:</span> المهندس ${esc(String(S.manager||'').replace(/^م\.\s*/,''))}</div>`;
 const fillBox=(cols,bc)=>`<div class="fillrow" style="--n:${cols.length};${bc?'--bc:'+bc:''}">${cols.map(([h,t])=>`<div class="fillcol"><h6>${h}</h6><div class="fitc" data-max="20">${lines(t)}</div></div>`).join('')}</div>`;
 const lines=t=>String(t||'').split('\n').filter(x=>x.trim()).map(l=>`<div class="ln">${esc(l)}</div>`).join('');
 function docReady(r){
  const side=`<div class="side"><p><b>الموقع :</b> ${esc(r.site)||'........................'}</p><p><b>سبب الزيارة:</b> ${esc(r.reason)}</p><p><b>الموضــــــــوع :</b> ${esc(r.subject)}</p><p style="text-align:center;margin-top:14px"><b>${esc(S.managerTitle)}</b><br><b>${esc(S.manager)}</b></p><p><b>التوقيع :</b></p>${S.useSign?`<img src="${IMG.SIGN}">`:'<div style="height:60px"></div>'}<p style="text-align:center;font-size:14px;color:#555">${esc(r.date)}</p></div>`;
- const head=`<div class="dh"><img class="d" src="${IMG.DALLAH}" style="height:90px"><div class="tt">تقرير جاهزية موقع</div><img class="s" src="${IMG.GSC}"></div>`;
+ const head=`${hdr('تقرير جاهزية موقع')}`;
  let h=`<div class="doc a4l d3">${head}<div class="cols">${side}<div class="main"><div class="col"><h5>التوصيات :</h5><div class="c">${lines(r.recs)}</div></div><div class="col"><h5>الملاحظات :</h5><div class="c">${lines(r.notes)}</div></div></div></div>${sigLine()}</div>`;
  const ph=r.photos.length?r.photos:[null];
  for(let i=0;i<ph.length;i+=6)h+=`<div class="doc a4l d3">${head}<div class="cols">${side}<div class="main"><div class="col"><h5>التقرير المصور :</h5><div class="pg" style="--pc:${[1,1,2,3,2,3,3][Math.min(6,ph.slice(i,i+6).filter(Boolean).length)]}">${ph.slice(i,i+6).filter(Boolean).map(p=>`<img src="${p}">`).join('')}</div></div></div></div></div>`;
