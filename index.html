@@ -539,7 +539,7 @@ function fitScale(){const body=$('#ovbody');const w=body.clientWidth-32;document
 function preview(html,title,obj,kind,land){
  const ov=$('#ov');$('#ovbody').innerHTML=html.replace(/<div class="doc /g,'<div class="scaler"><div class="doc ').replace(/(<\/div>)(?=<div class="scaler"|$)/g,'$1</div>');
  // wrap properly
- const tmp=document.createElement('div');tmp.innerHTML=html;tmp.querySelectorAll('.doc').forEach((d,i)=>{if(!d.querySelector('.sig'))d.insertAdjacentHTML('beforeend',sigLine());if(!d.querySelector('.foot'))d.insertAdjacentHTML('beforeend',`<div class="foot">الصفحة ${i+1}</div>`)});$('#ovbody').innerHTML='';[...tmp.children].forEach(d=>{const s=document.createElement('div');s.className='scaler';s.appendChild(d);$('#ovbody').appendChild(s)});
+ const tmp=document.createElement('div');tmp.innerHTML=html;{const ds=tmp.querySelectorAll('.doc'),N=ds.length,ar=n=>String(n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);ds.forEach((d,i)=>{if(!d.querySelector('.sig'))d.insertAdjacentHTML('beforeend',sigLine());d.querySelectorAll('.foot').forEach(f=>f.remove());d.insertAdjacentHTML('beforeend',`<div class="foot">${N>1?`صفحة ${ar(i+1)} من ${ar(N)}`:`صفحة ${ar(1)}`}</div>`)})}$('#ovbody').innerHTML='';[...tmp.children].forEach(d=>{const s=document.createElement('div');s.className='scaler';s.appendChild(d);$('#ovbody').appendChild(s)});
  ov.style.display='flex';
  const name=`${title} - ${(obj&&(obj.site||obj.location))||''} - ${today()}`.replace(/[\\/:*?"<>|]/g,'');
  const bar=$('#ovbar');bar.innerHTML='';
