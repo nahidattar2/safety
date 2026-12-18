@@ -171,6 +171,10 @@ table.edit td{border:1px solid var(--line);padding:4px;vertical-align:top}
 .d3 .col{border-color:#bf8f00!important}
 .d3 .pg img{border-color:#bf8f00!important}
 .doc.a4l.flex{display:flex;flex-direction:column;min-height:794px}
+.rc{margin-top:6px;border-top:2px solid #B08D57;padding-top:4px;font-size:12px;line-height:1.45}
+.rc-r{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px;padding:3px 0;border-bottom:1px dashed #e2d6b5}
+.rc-r b{color:#0F3D2E}
+.rc-h{font-size:12.5px;font-weight:700;margin-top:6px;color:#0F3D2E}
 .foot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#bf8f00;font-weight:700}
 .pre{white-space:pre-wrap;text-align:right}
 @media(max-width:700px){.top{padding:18px 10px;gap:8px}.top img{height:70px!important;width:auto;max-width:none}.top img#lgG{height:46px!important}.lsep{height:52px}.logos{gap:16px}.top h1{font-size:22px;white-space:nowrap}.top small{font-size:17px}.top .eng{font-size:12.5px}.top .eng b{font-size:15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:12px}.card h3{font-size:15px}.card p{font-size:12px}}
@@ -466,8 +470,11 @@ async function aiReport(){const r=cur,rs=reportRisks(r);if(!rs.length){toast('ا
  const list=rs.map(x=>`${x.code}: ${x.desc} | السبب: ${x.cause} | الدرجة ${score(+x.p,+x.i)} ${level(score(+x.p,+x.i))} | الحالة ${x.status} | المعالجة: ${x.plan}`).join('\n');
  const out=await ai(AI_SYS+`\n\nمن سجل المخاطر التالي لـ «${r.location||r.scope}» أعد JSON فقط: {"summary":"عنوان ملخص قصير يبدأ بكلمة مخاطر","strengths":"نقاط القوة كل نقطة في سطر يبدأ بـ •","threats":"التهديدات كل نقطة في سطر يبدأ بـ •","notes":"ملاحظات","recs":"توصيات كل نقطة في سطر يبدأ بـ •"}\n${list}`);
  if(!out)return;try{Object.assign(r,JSON.parse(out.replace(/```json|```/g,'').trim()));openReport(r)}catch(e){toast('جرّبي مرة أخرى')}}
+const pill=v=>{if(!v)return'—';const L=LC[level(v)];return`<span style="background:${L[0]};color:${L[1]};padding:1px 6px;border-radius:5px;font-weight:700;white-space:nowrap;font-size:11px;display:inline-block">${v} ${level(v)}</span>`};
+const riskCard=x=>{if(!x)return'';const s1=score(+x.p,+x.i),s2=score(+x.p2,+x.i2);const row=(l,v)=>v?`<div class="rc-r"><b>${l}</b><span>${esc(v)}</span></div>`:'';
+return`<div class="rc">${row('الوصف',x.desc)}${row('السبب',x.cause)}${row('الأثر المتوقع',x.effect)}${row('مالك الخطر',x.owner)}${row('خطة المعالجة',x.plan)}${row('مالك الخطة',x.planOwner)}<div class="rc-r"><b>الدرجة</b><span>${pill(s1)} ← ${pill(s2)}</span></div></div>`};
 function miniMatrix(x){if(!x)return'';let h='<table class="dt gb mx" style="font-size:11.5px;table-layout:fixed;width:100%"><tr><td colspan="2" class="gl">الاستراتيجية</td><td class="gl" colspan="6">الاحتمال</td></tr><tr><td colspan="2" style="font-weight:700">'+esc(x.strat||'')+'</td><td></td>'+[1,2,3,4,5].map(p=>`<td class="gl">${p}</td>`).join('')+'</tr>';
- [5,4,3,2,1].forEach((i,k)=>{h+=`<tr>${k==0?'<td rowspan="5" class="gl" style="width:20px;padding:0;writing-mode:vertical-rl">الأثر</td>':''}<td class="gl" style="width:54px;padding:2px">${IL[i]}</td><td class="gl" style="width:20px;padding:2px">${i}</td>`+[1,2,3,4,5].map(p=>{const s=score(p,i),c=LC[level(s)];const on=(+x.p==p&&+x.i==i);return`<td style="background:${c[0]};height:22px;padding:0;${on?'outline:3px solid #000;outline-offset:-3px':''}">${on?'●':''}</td>`}).join('')+'</tr>'});return h+'</table>'}
+ [5,4,3,2,1].forEach((i,k)=>{h+=`<tr>${k==0?'<td rowspan="5" class="gl" style="width:20px;padding:0;writing-mode:vertical-rl">الأثر</td>':''}<td class="gl" style="width:54px;padding:2px">${IL[i]}</td><td class="gl" style="width:20px;padding:2px">${i}</td>`+[1,2,3,4,5].map(p=>{const s=score(p,i),c=LC[level(s)];const on=(+x.p==p&&+x.i==i);return`<td style="background:${c[0]};height:30px;padding:0;${on?'outline:3px solid #000;outline-offset:-3px':''}">${on?'●':''}</td>`}).join('')+'</tr>'});return h+'</table>'}
 function docReport(r){
  const rs=reportRisks(r);const cnt=s=>rs.filter(x=>(x.status||'نشط')==s).length;
  const top=[...rs].sort((a,b)=>(score(+b.p,+b.i)||0)-(score(+a.p,+a.i)||0)).slice(0,3);
@@ -489,7 +496,7 @@ function docReport(r){
  <table class="dt gb" style="margin-bottom:12px"><tr><td class="gl">حالات المخاطر</td><td class="gl">نشط</td><td style="font-weight:700;font-size:18px">${cnt('نشط')}</td><td class="gl">غير نشط</td><td style="font-weight:700;font-size:18px">${cnt('غير نشط')}</td><td class="gl">منتهي</td><td style="font-weight:700;font-size:18px">${cnt('منتهي')}</td></tr></table>
  <table class="dt gb" style="margin-bottom:12px"><tr><td class="gl" style="width:90px">نقاط القوة</td><td class="pre" style="width:40%">${esc(r.strengths)}</td><td class="gl" style="width:90px">التهديدات</td><td class="pre">${esc(r.threats)}</td></tr></table>
  <div class="ttl">المخاطر الرئيسية</div>
- <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;flex:1;min-height:0">${[0,1,2].map(k=>{const x=top[k];return`<div style="border:1px solid #bf8f00;padding:4px;display:flex;flex-direction:column;min-height:0"><div class="ttl" style="font-size:13px">${x?esc(x.code)+' – '+esc(x.desc).slice(0,70):'مخاطر ........'}</div>${miniMatrix(x)}<div style="font-size:13px;font-weight:700;margin-top:6px">شرح ومعايير لاحتمالية المخاطر:</div><div class="fitc" data-max="15" style="padding:6px 4px">${lines(r.topCriteria[k]||(x?x.cause:''))}</div></div>`}).join('')}</div>
+ <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;flex:1;min-height:0">${[0,1,2].map(k=>{const x=top[k];return`<div style="border:1px solid #bf8f00;padding:4px;display:flex;flex-direction:column;min-height:0"><div class="ttl" style="font-size:13px">${x?esc(x.code)+' – '+esc(x.desc).slice(0,70):'مخاطر ........'}</div>${miniMatrix(x)}${riskCard(x)}<div class="rc-h">شرح ومعايير لاحتمالية المخاطر:</div><div class="fitc" data-max="14" style="padding:4px 6px">${lines(r.topCriteria[k]||'')}</div></div>`}).join('')}</div>
  <div class="foot">الصفحة 2</div></div>`;
  const rows=rs.map((x,i)=>{const s=score(+x.p,+x.i);return`<tr><td>${i+1}</td><td>${esc(x.code)}</td><td class="pre">${esc(x.desc)}</td><td>${esc(x.type)}</td><td>${PL[x.p]||''}</td><td>${IL[x.i]||''}</td><td style="background:${s?LC[level(s)][0]:''};font-weight:700">${s}</td><td>${esc(x.cat)}</td><td>${esc(x.strat)}</td><td class="pre">${esc(x.plan)}</td><td>${esc(x.status)}</td></tr>`}).join('');
  const p3=`<div class="doc a4 d2 flex">${head}<div class="ttl">سجل المخاطر</div>
