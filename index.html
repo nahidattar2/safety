@@ -298,7 +298,7 @@ function home(){
   <div class="card" onclick="openReport()"><span class="n">${D.reports.length}</span><h3>📊 تقرير المخاطر</h3><p>مصفوفة التقييم، حالات المخاطر، المخاطر الرئيسية — يُملأ من السجل</p></div>
   <div class="card" onclick="openReady()"><span class="n">${D.ready.length}</span><h3>✅ تقرير جاهزية موقع</h3><p>الملاحظات والتوصيات والتقرير المصور مع توقيع مدير الأمن والسلامة</p></div>
  </div>
- <div class="panel" style="margin-top:16px"><h2>آخر ما تم حفظه</h2><div class="list" id="recent"></div></div>
+ <div class="panel" style="margin-top:16px"><h2>السجلات المحفوظة</h2><p class="muted" style="margin-top:-6px">للتعديل: «فتح وتعديل» ثم «حفظ». السجل المعتمد 🔒 يُفتح أولًا بزر «فتح» داخل السجل.</p><div class="list" id="recent"></div></div>
  <div class="panel"><h2>أدوات</h2><p class="muted">السجلات المعتمدة والمقفولة: <b>${nl}</b> · المحفوظ هنا على هذا الجهاز، والنسخ الرسمية في Google Drive.</p>
  <div class="tools">
   <h5>التجربة</h5>
@@ -306,11 +306,12 @@ function home(){
   <h5>البيانات</h5>
   <button class="btn s" onclick="backup()">تصدير JSON</button><label class="btn s">استيراد JSON<input type="file" accept=".json" style="display:none" onchange="restore(this.files[0])"></label>
   <button class="btn s full" onclick="exportCsv()">تصدير سجل المخاطر CSV</button>
+  <button class="btn s full" style="color:#c62828;border-color:#c62828" onclick="resetAll()">تصفير العدادات وحذف كل السجلات</button>
   <h5>الربط</h5>
   <button class="btn full" onclick="openSettings()">الإعدادات والربط مع Google Drive</button>
  </div></div>`;
- const all=[...D.assess.map(x=>['assess','استمارة تقييم',x]),...D.reports.map(x=>['report','تقرير مخاطر',x]),...D.ready.map(x=>['ready','تقرير جاهزية',x])].sort((a,b)=>(b[2].updated||'').localeCompare(a[2].updated||'')).slice(0,12);
- $('#recent').innerHTML=all.length?all.map(([k,t,x])=>`<div class="row"><div><b>${t}</b> — ${esc(x.site||x.location||'بدون موقع')} <span class="muted">${esc(x.date||x.visitDate||'')}</span></div><div><button class="btn sm s" onclick="reopen('${k}','${x.id}')">فتح</button></div></div>`).join(''):'<p class="muted">لا توجد سجلات بعد.</p>';
+ const all=[...D.assess.map(x=>['assess','استمارة تقييم',x]),...D.reports.map(x=>['report','تقرير مخاطر',x]),...D.ready.map(x=>['ready','تقرير جاهزية',x])].sort((a,b)=>(b[2].updated||'').localeCompare(a[2].updated||''));
+ $('#recent').innerHTML=all.length?all.map(([k,t,x])=>`<div class="row"><div><b>${t}</b> — ${esc(x.site||x.location||'بدون موقع')} <span class="muted">${esc(x.date||x.visitDate||'')}</span></div><div style="display:flex;gap:6px;flex:none">${x.locked?'<span title="معتمد">🔒</span>':''}<button class="btn sm s" onclick="reopen('${k}','${x.id}')">فتح وتعديل</button><button class="btn sm s" style="color:#c62828;border-color:#c62828" onclick="delRec('${k}','${x.id}')">حذف</button></div></div>`).join(''):'<p class="muted">لا توجد سجلات بعد.</p>';
 }
 function reopen(k,id){const f={assess:openAssess,report:openReport,ready:openReady}[k];f(id)}
 function pick(kind,arg,mk){if(arg&&typeof arg=='object')return arg;return (arg&&D[kind].find(x=>x.id==arg))||mk()}
@@ -340,7 +341,7 @@ function openAssess(id){
  document.querySelectorAll('[data-n]').forEach(e=>e.oninput=()=>a.notes[e.dataset.n]=e.value);
  $('#recs').oninput=e=>a.recs=e.target.value;
  document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=s.dataset.q;a.ans[k]=a.ans[k]==b.dataset.v?'':b.dataset.v;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v==a.ans[k]))});
- lockUI('assess',a);setBar([['🆕 جديدة','s',()=>openAssess()],['💾 حفظ','',()=>saveRec('assess',a)],[a.locked?'🔓 فتح':'🔒 اعتماد','gold',()=>toggleLock('assess',a,openAssess)],['👁️ المعاينة والمخرجات','o',()=>preview(docAssess(a),'استمارة تقييم السلامة',a,'assess')]]);
+ lockUI('assess',a);setBar([['🗑️ حذف','s',()=>delRec('assess',a.id)],['🆕 جديدة','s',()=>openAssess()],['💾 حفظ','',()=>saveRec('assess',a)],[a.locked?'🔓 فتح':'🔒 اعتماد','gold',()=>toggleLock('assess',a,openAssess)],['👁️ المعاينة والمخرجات','o',()=>preview(docAssess(a),'استمارة تقييم السلامة',a,'assess')]]);
  window.scrollTo(0,0);
 }
 function findings(a){const out=[];SECTIONS.forEach(([sec,items],si)=>items.forEach((it,ii)=>{const k=si+'_'+ii;if(a.ans[k]==it[2]||a.notes[k])out.push(`${sec} – ${it[0]}: ${a.ans[k]||''} ${a.notes[k]?'('+a.notes[k]+')':''}`)}));return out}
@@ -463,7 +464,7 @@ function openReport(id){
  document.querySelectorAll('[data-k]').forEach(e=>e.oninput=e.onchange=()=>r[e.dataset.k]=e.value);
  document.querySelectorAll('[data-c]').forEach(e=>e.oninput=()=>r.topCriteria[+e.dataset.c]=e.value);
  document.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>aiField(document.querySelector(`[data-k="${b.dataset.ai}"]`),b.previousElementSibling.previousElementSibling?.textContent));
- lockUI('reports',r);setBar([['🆕 جديد','s',()=>openReport()],['💾 حفظ','',()=>saveRec('reports',r)],[r.locked?'🔓 فتح':'🔒 اعتماد','gold',()=>toggleLock('reports',r,openReport)],['👁️ المعاينة والمخرجات','o',()=>preview(docReport(r),'تقرير المخاطر',r,'reports')]]);
+ lockUI('reports',r);setBar([['🗑️ حذف','s',()=>delRec('reports',r.id)],['🆕 جديد','s',()=>openReport()],['💾 حفظ','',()=>saveRec('reports',r)],[r.locked?'🔓 فتح':'🔒 اعتماد','gold',()=>toggleLock('reports',r,openReport)],['👁️ المعاينة والمخرجات','o',()=>preview(docReport(r),'تقرير المخاطر',r,'reports')]]);
  window.scrollTo(0,0);
 }
 async function aiReport(){const r=cur,rs=reportRisks(r);if(!rs.length){toast('السجل فارغ — أضيفي مخاطر أولًا');return}
@@ -521,7 +522,7 @@ function openReady(id){
  <div class="panel"><h2>التقرير المصور</h2><div id="ph"></div></div>`;
  $('#ph').appendChild(photoBlock(r.photos));
  document.querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>r[e.dataset.k]=e.value);
- lockUI('ready',r);setBar([['🆕 جديد','s',()=>openReady()],['💾 حفظ','',()=>saveRec('ready',r)],[r.locked?'🔓 فتح':'🔒 اعتماد','gold',()=>toggleLock('ready',r,openReady)],['👁️ المعاينة والمخرجات','o',()=>preview(docReady(r),'تقرير جاهزية موقع',r,'ready',true)]]);
+ lockUI('ready',r);setBar([['🗑️ حذف','s',()=>delRec('ready',r.id)],['🆕 جديد','s',()=>openReady()],['💾 حفظ','',()=>saveRec('ready',r)],[r.locked?'🔓 فتح':'🔒 اعتماد','gold',()=>toggleLock('ready',r,openReady)],['👁️ المعاينة والمخرجات','o',()=>preview(docReady(r),'تقرير جاهزية موقع',r,'ready',true)]]);
  window.scrollTo(0,0);
 }
 function readyFromAssess(){const r=cur;const a=[...D.assess].reverse().find(x=>!r.site||x.site==r.site);if(!a){toast('لا توجد استمارة محفوظة لهذا الموقع');return}
@@ -597,6 +598,13 @@ async function demo(){const site=S.sites[0];
  D.reports.push({...newReport(),summary:'مخاطر السلامة في مخازن الحافلات',location:site,strengths:'• وجود شبكة إنذار تعمل\n• مضخة الحريق تعمل',threats:'• الحشود في الموسم\n• ارتفاع درجات الحرارة',updated:new Date().toISOString(),demo:1});
  D.ready.push({...newReady(),site,reason:'زيارة تفقدية قبل الموسم',subject:'جاهزية الموقع',notes:'• 4 طفايات منتهية\n• تخزين عشوائي قرب الورشة',recs:'• تجديد الطفايات خلال أسبوع\n• نقل المخزون إلى منطقة آمنة',updated:new Date().toISOString(),demo:1});
  await persist();toast('أُضيفت بيانات تجريبية ✓');home()}
+const KMAP={assess:'assess',report:'reports',reports:'reports',ready:'ready'};
+async function delRec(k,id){const kind=KMAP[k],arr=D[kind],i=arr.findIndex(x=>x.id==id);if(i<0){toast('هذا السجل غير محفوظ بعد');return}const x=arr[i];
+ if(!confirm(`حذف «${x.site||x.location||'سجل'}»${x.locked?' (معتمد ومقفول)':''} نهائيًا من هذا الجهاز؟\nلا يمكن التراجع، والنسخ المحفوظة في الدرايف لا تتأثر.`))return;
+ arr.splice(i,1);await persist();toast('تم الحذف ✓');home()}
+async function resetAll(){if(!confirm('سيتم حذف كل الاستمارات والتقارير وسجل المخاطر من هذا الجهاز، وتصفير العدادات.\nالإعدادات والنسخ المحفوظة في الدرايف لا تتأثر.\n\nهل تريد المتابعة؟'))return;
+ if(prompt('للتأكيد اكتب كلمة: تصفير')!=='تصفير'){toast('لم يتم التصفير');return}
+ D={assess:[],risks:[],reports:[],ready:[]};await persist();toast('تم تصفير العدادات ✓');home()}
 async function wipe(){if(!confirm('مسح البيانات التجريبية فقط؟ (اضغطي إلغاء ثم استخدمي الإعدادات لمسح الكل)'))return;for(const k of ['assess','risks','reports','ready'])D[k]=D[k].filter(x=>!x.demo);await persist();toast('تم مسح التجربة ✓');home()}
 /* ---------------- boot ---------------- */
 (async()=>{await DB.open();const s=await DB.get('S'),d=await DB.get('D');if(s)S={...S,...s};if(d)D={...D,...d};drawEng();home()})();
