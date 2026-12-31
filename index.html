@@ -871,6 +871,12 @@ function layoutPages(title,no,blocks,z){
   if(over()&&pc.children.length>1){el.remove();const prev=pc.lastElementChild;pc=newPage();if(prev&&prev.classList&&prev.classList.contains('gsec')){pc.appendChild(prev)}pc.appendChild(el)}}
  pages.forEach(p=>{const pc=p.querySelector('.pc');if(!pc.children.length)p.remove()});
  pages.forEach(p=>{const pc=p.querySelector('.pc');if(!pc)return;const kids=[...pc.children].filter(c=>!c.classList.contains('gsec'));if(kids.length&&kids.every(c=>c.classList.contains('gmin')||c.classList.contains('gph')))pc.classList.add('solo')});
+ pages.forEach(p=>{const pc=p.querySelector('.pc');if(!pc||pc.classList.contains('solo')||!pc.lastElementChild)return;
+  const used=pc.lastElementChild.offsetTop+pc.lastElementChild.offsetHeight-pc.offsetTop;let left=pc.clientHeight-used-6;if(left<20)return;
+  const trs=[...pc.querySelectorAll('table tr')].filter(tr=>!tr.classList.contains('gl')&&!tr.closest('.gsig'));const sig=pc.querySelector('.gsig td');
+  const gaps=[...pc.children];const gapAdd=Math.min(14,left*0.15/Math.max(1,gaps.length));gaps.forEach(g=>g.style.marginBottom=(9+gapAdd)+'px');left-=gapAdd*gaps.length;
+  if(sig){const add=Math.min(40,left*0.15);sig.style.height=(sig.offsetHeight+add)+'px';left-=add}
+  if(trs.length){const per=Math.min(48,left/trs.length);trs.forEach(tr=>tr.style.height=(tr.offsetHeight+per)+'px')}});
  const live=pages.filter(p=>p.isConnected);const html=live.map(p=>p.outerHTML).join('');host.remove();return{html,count:live.length}}
 /* ---------- saved records by route ---------- */
 function recsOf(id,route){const R=x=>!route||routeOf(x)==route;
