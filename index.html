@@ -216,6 +216,9 @@ table.edit td{border:1px solid var(--line);padding:4px;vertical-align:top}
 .gsig .sl{display:inline-block;min-width:110px;border-bottom:1px dotted #999}
 .gmin{text-align:center;border:1px solid #bf8f00;padding:6px}
 .gmin img{max-width:100%;max-height:900px;object-fit:contain}
+.gdoc.z1 .gt{font-size:12.5px}.gdoc.z1 .gt td,.gdoc.z1 .gt th{padding:4px 6px}.gdoc.z1 .gph img,.gdoc.z1 .gph .ph0{height:200px}.gdoc.z1 .pc>*{margin-bottom:7px}
+.gdoc.z2 .gt{font-size:11.5px}.gdoc.z2 .gt td,.gdoc.z2 .gt th{padding:3px 5px}.gdoc.z2 .gph img,.gdoc.z2 .gph .ph0{height:160px}.gdoc.z2 .gsig td{height:90px;line-height:1.9}.gdoc.z2 .ob{font-size:11px}.gdoc.z2 .gsec{padding:4px 10px;font-size:14px}.gdoc.z2 .pc>*{margin-bottom:6px}
+.gdoc.z3 .gt{font-size:10.5px}.gdoc.z3 .gt td,.gdoc.z3 .gt th{padding:2px 4px}.gdoc.z3 .gph img,.gdoc.z3 .gph .ph0{height:125px}.gdoc.z3 .gsig td{height:76px;line-height:1.7}.gdoc.z3 .ob{font-size:10.5px}.gdoc.z3 .gsec{padding:3px 10px;font-size:13px}.gdoc.z3 .pc>*{margin-bottom:5px}.gdoc.z3 .rh{padding:8px 20px 8px}.gdoc.z3 .rd{height:56px}.gdoc.z3 .rg{height:38px}.gdoc.z3 .rt{font-size:24px}
 .foot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#bf8f00;font-weight:700}
 .pre{white-space:pre-wrap;text-align:right}
 @media(max-width:700px){.top{padding:18px 10px;gap:8px}.top img{height:70px!important;width:auto;max-width:none}.top img#lgG{height:46px!important}.lsep{height:52px}.logos{gap:16px}.top h1{font-size:22px;white-space:nowrap}.top small{font-size:17px}.top .eng{font-size:12.5px}.top .eng b{font-size:15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:12px}.card h3{font-size:15px}.card p{font-size:12px}}
@@ -848,8 +851,12 @@ function docGeneric(rec){const f=GF[rec.fid];const blocks=[];
  if(rec.min&&rec.min.mode=='محضر ورقي مصوّر'&&rec.min.photos.length){rec.min.photos.forEach((p,i)=>blocks.push({html:`${i==0?'<div class="gsec">المحضر الورقي المصوّر</div>':''}<div class="gmin"><img src="${p.src}">${p.cap?`<div class="muted">${esc(p.cap)}</div>`:''}</div>`,newPage:1}))}
  return paginate(f.title,f.no,blocks)}
 function paginate(title,no,blocks){
+ const main=blocks.filter(b=>!b.newPage);
+ let best='',bc=1e9;for(const z of ['','z1','z2','z3']){const r=layoutPages(title,no,main,z);if(r.count<bc){bc=r.count;best=z}if(r.count<=1)break}
+ return layoutPages(title,no,blocks,best).html}
+function layoutPages(title,no,blocks,z){
  const host=document.createElement('div');host.style.cssText='position:absolute;left:-99999px;top:0;width:794px';document.body.appendChild(host);
- const pages=[];const newPage=()=>{const d=document.createElement('div');d.className='doc a4 flex gdoc';d.innerHTML=hdr(title).replace('<div class="rsub">',`<div class="rsub">نموذج رقم ${no} — `)+'<div class="pc"></div>';host.appendChild(d);pages.push(d);return d.querySelector('.pc')};
+ const pages=[];const newPage=()=>{const d=document.createElement('div');d.className='doc a4 flex gdoc '+z;d.innerHTML=hdr(title).replace('<div class="rsub">',`<div class="rsub">نموذج رقم ${no} — `)+'<div class="pc"></div>';host.appendChild(d);pages.push(d);return d.querySelector('.pc')};
  let pc=newPage();const over=()=>pc.scrollHeight>pc.clientHeight+1;let lastTable=null,lastKey='',pendingKeep=null;
  for(const b of blocks){
   if(b.newPage&&pc.children.length){pc=newPage();lastTable=null}
@@ -861,7 +868,7 @@ function paginate(title,no,blocks){
   lastTable=null;const t=document.createElement('div');t.innerHTML=b.html;const el=t.firstElementChild?t.children.length>1?t:t.firstElementChild:t;pc.appendChild(el);
   if(over()&&pc.children.length>1){el.remove();const prev=pc.lastElementChild;pc=newPage();if(prev&&prev.classList&&prev.classList.contains('gsec')){pc.appendChild(prev)}pc.appendChild(el)}}
  pages.forEach(p=>{const pc=p.querySelector('.pc');if(!pc.children.length)p.remove()});
- const html=pages.filter(p=>p.isConnected).map(p=>p.outerHTML).join('');host.remove();return html}
+ const live=pages.filter(p=>p.isConnected);const html=live.map(p=>p.outerHTML).join('');host.remove();return{html,count:live.length}}
 /* ---------- saved records by route ---------- */
 function recsOf(id,route){const R=x=>!route||routeOf(x)==route;
  if(GF[id])return(D.forms||[]).filter(x=>x.fid==id&&R(x));if(id=='assess')return D.assess.filter(R);if(id=='report')return D.reports.filter(R);if(id=='ready')return D.ready.filter(R);if(id=='risks')return D.risks.filter(R);return[]}
