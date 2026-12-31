@@ -227,8 +227,12 @@ table.edit td{border:1px solid var(--line);padding:4px;vertical-align:top}
 .gz td{vertical-align:middle}
 .gz .gn{font-weight:800;color:#0F3D2E;background:#F3EBDD!important}
 .gt .gv{padding-right:10px}
-.gz .obx{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:right}
-.gz .ob{display:flex;align-items:center;gap:5px}
+.gt .obx{display:inline-grid;grid-template-columns:auto;justify-items:start;gap:3px 18px;text-align:right}
+.gt .obx.g2{grid-template-columns:repeat(2,auto)}
+.gt .gv .obx{grid-template-columns:repeat(var(--c),auto)}
+.gt .gv .obx.g2{grid-template-columns:repeat(2,auto)}
+.gt .ob{display:flex;align-items:center;gap:5px}
+.gdoc.z4 .gph img,.gdoc.z4 .gph .ph0{height:100px}.gdoc.z4 .gt td,.gdoc.z4 .gt th{padding:1px 4px}.gdoc.z4 .gsig td{height:64px;line-height:1.55}.gdoc.z4 .obx{gap:1px 14px}
 .foot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#bf8f00;font-weight:700}
 .pre{white-space:pre-wrap;text-align:right}
 @media(max-width:700px){.top{padding:18px 10px;gap:8px}.top img{height:70px!important;width:auto;max-width:none}.top img#lgG{height:46px!important}.lsep{height:52px}.logos{gap:16px}.top h1{font-size:22px;white-space:nowrap}.top small{font-size:17px}.top .eng{font-size:12.5px}.top .eng b{font-size:15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:12px}.card h3{font-size:15px}.card p{font-size:12px}}
@@ -840,7 +844,7 @@ function photoBlockCap(arr,tags){const wrap=document.createElement('div');
  wrap.querySelector('input[type=file]').onchange=async e=>{const imgs=await readPhotos(e.target.files);imgs.forEach((s,k)=>arr.push({src:s,cap:'',tag:tags?tags[(arr.length)%tags.length]:''}));draw();e.target.value=''};
  draw();return wrap}
 /* ---------- output (paginated A4) ---------- */
-const box=(opts,val,multi)=>`<span class="obx">${opts.map(o=>{const on=multi?(val||[]).includes(o):val==o;return`<span class="ob${on?' on':''}"><span class="chk ${on?'x':''}">${on?'✓':''}</span> ${esc(o)}</span>`}).join('')}</span>`;
+const box=(opts,val,multi)=>`<span class="obx${opts.length>4?' g2':''}" style="--c:${opts.length<=4?opts.length:(opts.length<=6?3:2)}">${opts.map(o=>{const on=multi?(val||[]).includes(o):val==o;return`<span class="ob${on?' on':''}"><span class="chk ${on?'x':''}">${on?'✓':''}</span> ${esc(o)}</span>`}).join('')}</span>`;
 function cellOut(c,v){if(c.t=='radio')return box(c.o,v,false);if(c.t=='multi')return box(c.o,v,true);return esc(v??'')}
 function docGeneric(rec){const f=GF[rec.fid];const blocks=[];
  f.secs.forEach(([ty,a,b])=>{
@@ -864,7 +868,7 @@ function docGeneric(rec){const f=GF[rec.fid];const blocks=[];
  return paginate(f.title,f.no,blocks)}
 function paginate(title,no,blocks){
  const main=blocks.filter(b=>!b.newPage&&!b.mp);
- let best='',bc=1e9;for(const z of ['','z1','z2','z3']){const r=layoutPages(title,no,main,z);if(r.count<bc){bc=r.count;best=z}if(r.count<=1)break}
+ let best='',bc=1e9;for(const z of ['','z1','z2','z3','z3 z4']){const r=layoutPages(title,no,main,z);if(r.count<bc){bc=r.count;best=z}if(r.count<=1)break}
  return layoutPages(title,no,blocks,best).html}
 function layoutPages(title,no,blocks,z){
  const host=document.createElement('div');host.style.cssText='position:absolute;left:-99999px;top:0;width:794px';document.body.appendChild(host);
