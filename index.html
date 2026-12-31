@@ -175,6 +175,47 @@ table.edit td{border:1px solid var(--line);padding:4px;vertical-align:top}
 .rc-r{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px;padding:3px 0;border-bottom:1px dashed #e2d6b5}
 .rc-r b{color:#0F3D2E}
 .rc-h{font-size:12.5px;font-weight:700;margin-top:6px;color:#0F3D2E}
+.savedbtn{background:var(--g);color:#fff;border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-bottom:4px solid var(--gold)}
+.savedbtn b{font-size:19px;display:block}.savedbtn span{color:#D9C18F;font-size:13px}.savedbtn .n{background:#fff;color:var(--g);border-radius:20px;padding:2px 14px;font-weight:800;font-size:18px}
+.flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.fitem{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:#fff}
+.fitem:hover{border-color:var(--gold)}
+.fno{flex:none;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ft{flex:1;font-weight:700;font-size:14.5px}.fc{flex:none;color:var(--g);background:var(--gl);border-radius:20px;padding:0 9px;font-size:12px;font-weight:700}
+.card.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.gh{font-size:15.5px;color:var(--g);background:#F3EBDD;border-right:4px solid var(--gold);padding:6px 10px;border-radius:6px;margin:16px 0 10px}
+.gfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}
+.gfg .full{grid-column:1/-1}
+.opts{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.opts button{border:1.5px solid #c9d6c3;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13.5px;text-align:right}
+.opts button.on{background:var(--g);border-color:var(--g);color:#fff}
+.gr{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:#fbfaf6}
+.grh{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.pcl{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.pci{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px}
+.pci img{width:96px;height:72px;object-fit:cover;border-radius:6px;flex:none}
+.pci>div{flex:1;display:flex;flex-direction:column;gap:4px}
+.gdoc .pc{flex:1;min-height:0;overflow:hidden}
+.gdoc .pc>*{margin-bottom:9px}
+.gsec{background:#0F3D2E;color:#fff;font-weight:800;padding:6px 12px;font-size:15px;border-right:5px solid #B08D57;margin-bottom:0!important}
+.gsec+table{margin-top:0}
+.gt{font-size:13.5px}.gt td,.gt th{padding:6px 7px}
+.gt .gl,.gt tr.gl th,.gt tr.gl td{background:#f2f2f2;font-weight:800;color:#0F3D2E}
+.gt .gv{text-align:right}
+.gt .it{text-align:right;font-weight:700}
+.obx{display:inline-flex;flex-wrap:wrap;gap:4px 12px;justify-content:center}
+.gt .gv .obx{justify-content:flex-start}
+.ob{white-space:nowrap;font-size:12.5px}.ob.on{font-weight:800;color:#0F3D2E}
+.ob .chk{width:15px;height:15px;line-height:12px;font-size:12px}
+.gph{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gph figure{margin:0;border:1px solid #bf8f00;padding:4px}
+.gph img,.gph .ph0{width:100%;height:250px;object-fit:cover;display:block}
+.gph .ph0{display:flex;align-items:center;justify-content:center;color:#aaa;background:#faf8f2;border:1px dashed #d9c99a}
+.gph figcaption{font-size:12.5px;text-align:center;padding-top:3px}
+.gsig td{vertical-align:top;text-align:right!important;line-height:2.2;height:110px}
+.gsig .sl{display:inline-block;min-width:110px;border-bottom:1px dotted #999}
+.gmin{text-align:center;border:1px solid #bf8f00;padding:6px}
+.gmin img{max-width:100%;max-height:900px;object-fit:contain}
 .foot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#bf8f00;font-weight:700}
 .pre{white-space:pre-wrap;text-align:right}
 @media(max-width:700px){.top{padding:18px 10px;gap:8px}.top img{height:70px!important;width:auto;max-width:none}.top img#lgG{height:46px!important}.lsep{height:52px}.logos{gap:16px}.top h1{font-size:22px;white-space:nowrap}.top small{font-size:17px}.top .eng{font-size:12.5px}.top .eng b{font-size:15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:12px}.card h3{font-size:15px}.card p{font-size:12px}}
@@ -198,7 +239,7 @@ table.edit td{border:1px solid var(--line);padding:4px;vertical-align:top}
   <div class="logos"><img id="lgD" alt="دلة لنقل الحجاج"><span class="lsep"></span><img id="lgG" alt="النقابة العامة للسيارات"></div>
   <div class="t"><h1>منصة الأمن والسلامة</h1><small>شركة دلة لنقل الحجاج</small><div class="eng" id="eng"></div></div>
 </header>
-<nav class="tabs" id="tabs"><button data-t="home">🏠 الرئيسية</button><button data-t="assess">📋 استمارة التقييم</button><button data-t="risks">⚠️ سجل المخاطر</button><button data-t="report">📊 تقرير المخاطر</button><button data-t="ready">✅ تقرير الجاهزية</button><button data-t="set">⚙️</button></nav>
+<nav class="tabs" id="tabs"><button data-t="home">🏠 الرئيسية</button><button data-t="saved">📁 السجلات المحفوظة</button><button data-t="risks">⚠️ سجل المخاطر</button><button data-t="set">⚙️ الإعدادات</button></nav>
 <main class="wrap" id="app"></main>
 <div class="bar" id="bar" style="display:none"></div>
 <div class="ov" id="ov"><div class="ovbar" id="ovbar"></div><div class="ovbody" id="ovbody"></div></div>
@@ -225,7 +266,7 @@ function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.style.display='b
 let S={scriptUrl:'',token:'',manager:'م. مروان أحمد بارقعان',managerTitle:'مدير الامن والسلامة',useSign:true,
  owners:['مدير الأمن والسلامة','إدارة التشغيل','إدارة الصيانة','إدارة المخازن والمستودعات','إدارة الحركة والنقل','الشؤون الإدارية','الموارد البشرية','المالية','مشرف الموقع','المقاول / الطرف الثالث'],
  sites:['مخازن حافلات الترددية – مسار 1','مخازن حافلات الترددية – مسار 2','مخازن حافلات الترددية – مسار 3','محطة قطار المشاعر']};
-let D={assess:[],risks:[],reports:[],ready:[]};
+let D={assess:[],risks:[],reports:[],ready:[],forms:[]};
 async function persist(){await DB.set('S',S);await DB.set('D',D);drawEng()}
 function drawEng(){const e=document.getElementById('eng');if(e)e.innerHTML=`<b>${esc(S.manager)}</b>`}
 
@@ -290,33 +331,28 @@ function photoBlock(arr,rerender){
 let cur=null;
 function setBar(btns){const b=$('#bar');if(!btns){b.style.display='none';return}b.innerHTML='';b.style.display='flex';btns.forEach(([t,c,f])=>{const x=document.createElement('button');x.className='btn '+(c||'');x.textContent=t;x.onclick=f;b.appendChild(x)})}
 function home(){
- cur=null;setBar(null);tab('home');$('#app').classList.remove('locked');const nl=[...D.assess,...D.reports,...D.ready].filter(x=>x.locked).length;
+ cur=null;setBar(null);tab('home');$('#app').classList.remove('locked');const nl=[...D.assess,...D.reports,...D.ready,...D.forms].filter(x=>x.locked).length;
+ const total=FORMS.reduce((n,f)=>n+(f.id=='risks'?0:recsOf(f.id).length),0);
  $('#app').innerHTML=`
- <div class="cards">
-  <div class="card" onclick="openAssess()"><span class="n">${D.assess.length}</span><h3>📋 استمارة تقييم السلامة</h3><p>زيارة ميدانية للموقع: البنود، الملاحظات، المرفقات المصورة</p></div>
-  <div class="card" onclick="openRisks()"><span class="n">${D.risks.length}</span><h3>⚠️ سجل المخاطر</h3><p>الاحتمالية × الأثر، التقييم الآلي، خطة المعالجة والخطر المتبقي</p></div>
-  <div class="card" onclick="openReport()"><span class="n">${D.reports.length}</span><h3>📊 تقرير المخاطر</h3><p>مصفوفة التقييم، حالات المخاطر، المخاطر الرئيسية — يُملأ من السجل</p></div>
-  <div class="card" onclick="openReady()"><span class="n">${D.ready.length}</span><h3>✅ تقرير جاهزية موقع</h3><p>الملاحظات والتوصيات والتقرير المصور مع توقيع مدير الأمن والسلامة</p></div>
- </div>
- <div class="panel" style="margin-top:16px"><h2>السجلات المحفوظة</h2><p class="muted" style="margin-top:-6px">للتعديل: «فتح وتعديل» ثم «حفظ». السجل المعتمد 🔒 يُفتح أولًا بزر «فتح» داخل السجل.</p><div class="list" id="recent"></div></div>
+ <div class="savedbtn" onclick="openSaved()"><div><b>📁 السجلات المحفوظة</b><span>حسب المسار: مسار 1 · مسار 2 · مسار 3 · محطة قطار المشاعر</span></div><span class="n">${total}</span></div>
+ <div class="panel" style="margin-top:14px"><h2>النماذج</h2>
+ <div class="flist">${FORMS.map(f=>`<div class="fitem" onclick="openNew('${f.id}')"><span class="fno">${f.no||'+'}</span><span class="ft">${f.icon} ${f.title}</span><span class="fc">${f.id=='risks'?D.risks.length+' خطر':recsOf(f.id).length}</span></div>`).join('')}</div></div>
  <div class="panel"><h2>أدوات</h2><p class="muted">السجلات المعتمدة والمقفولة: <b>${nl}</b> · المحفوظ هنا على هذا الجهاز، والنسخ الرسمية في Google Drive.</p>
  <div class="tools">
   <h5>التجربة</h5>
   <button class="btn gold" onclick="demo()">بيانات تجريبية</button><button class="btn s" style="color:#c62828;border-color:#c62828" onclick="wipe()">مسح التجربة</button>
   <h5>البيانات</h5>
-  <button class="btn s" onclick="backup()">تصدير JSON</button><label class="btn s">استيراد JSON<input type="file" accept=".json" style="display:none" onchange="restore(this.files[0])"></label>
-  <button class="btn s full" onclick="exportCsv()">تصدير سجل المخاطر CSV</button>
-  <button class="btn s full" style="color:#c62828;border-color:#c62828" onclick="resetAll()">تصفير العدادات وحذف كل السجلات</button>
+  <button class="btn s" onclick="backup()">حفظ نسخة احتياطية</button><label class="btn s">استرجاع نسخة<input type="file" accept=".json" style="display:none" onchange="restore(this.files[0])"></label>
+  <button class="btn s full" style="color:#c62828;border-color:#c62828" onclick="resetAll()">تصفير العدادات وحذف السجلات (عدا سجل المخاطر)</button>
   <h5>الربط</h5>
   <button class="btn full" onclick="openSettings()">الإعدادات والربط مع Google Drive</button>
  </div></div>`;
- const all=[...D.assess.map(x=>['assess','استمارة تقييم',x]),...D.reports.map(x=>['report','تقرير مخاطر',x]),...D.ready.map(x=>['ready','تقرير جاهزية',x])].sort((a,b)=>(b[2].updated||'').localeCompare(a[2].updated||''));
- $('#recent').innerHTML=all.length?all.map(([k,t,x])=>`<div class="row"><div><b>${t}</b> — ${esc(x.site||x.location||'بدون موقع')} <span class="muted">${esc(x.date||x.visitDate||'')}</span></div><div style="display:flex;gap:6px;flex:none">${x.locked?'<span title="معتمد">🔒</span>':''}<button class="btn sm s" onclick="reopen('${k}','${x.id}')">فتح وتعديل</button><button class="btn sm s" style="color:#c62828;border-color:#c62828" onclick="delRec('${k}','${x.id}')">حذف</button></div></div>`).join(''):'<p class="muted">لا توجد سجلات بعد.</p>';
 }
+function openNew(id){if(GF[id])return openForm(id);if(id=='assess')return openAssess();if(id=='risks')return openRisks();if(id=='report')return openReport();if(id=='ready')return openReady()}
 function reopen(k,id){const f={assess:openAssess,report:openReport,ready:openReady}[k];f(id)}
 function pick(kind,arg,mk){if(arg&&typeof arg=='object')return arg;return (arg&&D[kind].find(x=>x.id==arg))||mk()}
-function tab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>({home,assess:()=>openAssess(),risks:openRisks,report:()=>openReport(),ready:()=>openReady(),set:openSettings})[b.dataset.t]());
+function tab(t){const ap=document.getElementById('app');if(ap){ap.onclick=null;ap.oninput=null;ap.onchange=null}document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>({home,saved:()=>openSaved(),risks:()=>openRisks(),set:openSettings})[b.dataset.t]());
 function lockUI(kind,obj){if(obj.locked){$('#app').classList.add('locked');$('#app').insertAdjacentHTML('afterbegin',`<div class="lockbar">🔒 هذا السجل معتمد ومقفول — اضغطي «فتح» للتعديل</div>`)}else $('#app').classList.remove('locked')}
 async function toggleLock(kind,obj,reopenFn){if(!obj.locked&&!confirm('اعتماد وقفل هذا السجل؟ لن يمكن تعديله إلا بعد فتحه.'))return;obj.locked=!obj.locked;await saveRec(kind,obj);reopenFn(obj)}
 function sitesDL(){return`<datalist id="sitesDL">${S.sites.map(s=>`<option value="${esc(s)}">`).join('')}</datalist>`}
@@ -367,13 +403,13 @@ function docAssess(a){
 
 /* ================= 2) RISK REGISTER ================= */
 function newRisk(){return{id:uid(),code:'',site:'',desc:'',cause:'',owner:'',cat:'',effect:'',p:'',i:'',plan:'',strat:'',planOwner:'',p2:'',i2:'',type:'تهديد',status:'نشط'}}
-function openRisks(){
- cur='risks';tab('risks');$('#app').classList.remove('locked');
+function openRisks(route){
+ cur='risks';tab('risks');const RF=route&&typeof route=='string'?route:'';$('#app').classList.remove('locked');
  const sel=(arr,v,k,ph)=>`<select data-f="${k}"><option value="">${ph||'—'}</option>${arr.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select>`;
  const n5=(v,k)=>sel([1,2,3,4,5],v,k);
- let h=`<div class="panel"><h2>⚠️ سجل المخاطر</h2>${sitesDL()}<p class="muted">الدرجة والمستوى يُحسبان آليًا بنفس معادلة ملف Excel. ${D.risks.length} خطر.</p>
+ let h=`<div class="panel"><h2>⚠️ سجل المخاطر</h2>${sitesDL()}<p class="muted">الدرجة والمستوى يُحسبان آليًا بنفس معادلة ملف Excel. ${RF?`<b>${esc(RF)}</b>: ${recsOf("risks",RF).length} خطر — <a href="#" onclick="openRisks();return false">عرض كل المسارات</a>`:D.risks.length+" خطر."}</p>
  <button class="btn sm" onclick="addRisk()">+ خطر جديد</button> <button class="ai" onclick="aiSuggestRisks()">✨ اقترح مخاطر لموقع</button></div><div id="rl">`;
- D.risks.forEach((r,ix)=>{const s1=score(+r.p,+r.i),s2=score(+r.p2,+r.i2);
+ D.risks.forEach((r,ix)=>{if(RF&&routeOf(r)!=RF)return;const s1=score(+r.p,+r.i),s2=score(+r.p2,+r.i2);
   h+=`<div class="riskcard" data-ix="${ix}"><div class="h"><b>${esc(r.code||'#'+(ix+1))} ${r.fromAI?'<span class="muted">(مقترح ✨ — راجعيه)</span>':''}</b><span>${lv(s1)} ${s2?'← المتبقي '+lv(s2):''}</span><button class="btn sm r" onclick="delRisk(${ix})">حذف</button></div>
   <div class="grid">
    <div><label>رمز الخطر</label><input data-f="code" value="${esc(r.code)}"></div>
@@ -511,7 +547,7 @@ function docReport(r){
 function newReady(){return{id:uid(),site:'',reason:'',subject:'',notes:'',recs:'',photos:[],date:today(),updated:''}}
 function openReady(id){
  const r=pick('ready',id,newReady);cur=r;tab('ready');$('#app').classList.remove('locked');
- $('#app').innerHTML=`<div class="panel"><h2>✅ تقرير جاهزية موقع</h2>${sitesDL()}<div class="grid">
+ $('#app').innerHTML=`<div class="panel"><h2>📸 تقرير زيارة موقع</h2>${sitesDL()}<div class="grid">
  <div><label>الموقع</label><input list="sitesDL" data-k="site" value="${esc(r.site)}"></div>
  <div><label>التاريخ</label><input type="date" data-k="date" value="${esc(r.date)}"></div>
  <div><label>سبب الزيارة</label><input data-k="reason" value="${esc(r.reason)}"></div>
@@ -522,7 +558,7 @@ function openReady(id){
  <div class="panel"><h2>التقرير المصور</h2><div id="ph"></div></div>`;
  $('#ph').appendChild(photoBlock(r.photos));
  document.querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>r[e.dataset.k]=e.value);
- lockUI('ready',r);setBar([['🗑️ حذف','s',()=>delRec('ready',r.id)],['🆕 جديد','s',()=>openReady()],['💾 حفظ','',()=>saveRec('ready',r)],[r.locked?'🔓 فتح':'🔒 اعتماد','gold',()=>toggleLock('ready',r,openReady)],['👁️ المعاينة والمخرجات','o',()=>preview(docReady(r),'تقرير جاهزية موقع',r,'ready',true)]]);
+ lockUI('ready',r);setBar([['🗑️ حذف','s',()=>delRec('ready',r.id)],['🆕 جديد','s',()=>openReady()],['💾 حفظ','',()=>saveRec('ready',r)],[r.locked?'🔓 فتح':'🔒 اعتماد','gold',()=>toggleLock('ready',r,openReady)],['👁️ المعاينة والمخرجات','o',()=>preview(docReady(r),'تقرير زيارة موقع',r,'ready',true)]]);
  window.scrollTo(0,0);
 }
 function readyFromAssess(){const r=cur;const a=[...D.assess].reverse().find(x=>!r.site||x.site==r.site);if(!a){toast('لا توجد استمارة محفوظة لهذا الموقع');return}
@@ -534,7 +570,7 @@ const fillBox=(cols,bc)=>`<div class="fillrow" style="--n:${cols.length};${bc?'-
 const lines=t=>String(t||'').split('\n').filter(x=>x.trim()).map(l=>`<div class="ln">${esc(l)}</div>`).join('');
 function docReady(r){
  const side=`<div class="side"><p><b>الموقع :</b> ${esc(r.site)||'........................'}</p><p><b>سبب الزيارة:</b> ${esc(r.reason)}</p><p><b>الموضــــــــوع :</b> ${esc(r.subject)}</p><p style="text-align:center;margin-top:14px"><b>${esc(S.managerTitle)}</b><br><b>${esc(S.manager)}</b></p><p><b>التوقيع :</b></p>${S.useSign?`<img src="${IMG.SIGN}">`:'<div style="height:60px"></div>'}<p style="text-align:center;font-size:14px;color:#555">${esc(r.date)}</p></div>`;
- const head=`${hdr('تقرير جاهزية موقع')}`;
+ const head=`${hdr('تقرير زيارة موقع')}`;
  let h=`<div class="doc a4l d3">${head}<div class="cols">${side}<div class="main"><div class="col"><h5>التوصيات :</h5><div class="c">${lines(r.recs)}</div></div><div class="col"><h5>الملاحظات :</h5><div class="c">${lines(r.notes)}</div></div></div></div>${sigLine()}</div>`;
  const ph=r.photos.length?r.photos:[null];
  for(let i=0;i<ph.length;i+=6)h+=`<div class="doc a4l d3">${head}<div class="cols">${side}<div class="main"><div class="col"><h5>التقرير المصور :</h5><div class="pg" style="--pc:${[1,1,2,3,2,3,3][Math.min(6,ph.slice(i,i+6).filter(Boolean).length)]}">${ph.slice(i,i+6).filter(Boolean).map(p=>`<img src="${p}">`).join('')}</div></div></div></div></div>`;
@@ -597,17 +633,255 @@ async function demo(){const site=S.sites[0];
  [['تعطل طفايات الحريق','انتهاء صلاحية الطفايات وعدم المتابعة','عدم القدرة على السيطرة على حريق مبكر','حريق',3,5,'تجديد الطفايات وجدول فحص شهري','تخفيف',1,3],['حريق في ساحة التخزين','تخزين إطارات وزيوت عشوائي قرب الورشة','خسائر في الحافلات وتعطيل التشغيل','حريق',3,4,'إزالة المخزون العشوائي وتخصيص منطقة تخزين آمنة','تجنب',1,2],['تماس كهربائي','تمديدات مكشوفة','إصابات وحريق','صحة وسلامة مهنية',2,4,'تغطية التمديدات وفحص اللوحات','تخفيف',1,2],['تسلل للموقع','تلف السياج','سرقة أو عبث بالحافلات','أمني',2,3,'إصلاح السياج وتكثيف الحراسة','تخفيف',1,2]].forEach((x,k)=>D.risks.push({...newRisk(),code:'R-'+String(D.risks.length+1).padStart(3,'0'),site,desc:x[0],cause:x[1],effect:x[2],cat:x[3],p:x[4],i:x[5],plan:x[6],strat:x[7],p2:x[8],i2:x[9],owner:S.owners[0],planOwner:S.owners[2],status:k==3?'غير نشط':'نشط',demo:1}));
  D.reports.push({...newReport(),summary:'مخاطر السلامة في مخازن الحافلات',location:site,strengths:'• وجود شبكة إنذار تعمل\n• مضخة الحريق تعمل',threats:'• الحشود في الموسم\n• ارتفاع درجات الحرارة',updated:new Date().toISOString(),demo:1});
  D.ready.push({...newReady(),site,reason:'زيارة تفقدية قبل الموسم',subject:'جاهزية الموقع',notes:'• 4 طفايات منتهية\n• تخزين عشوائي قرب الورشة',recs:'• تجديد الطفايات خلال أسبوع\n• نقل المخزون إلى منطقة آمنة',updated:new Date().toISOString(),demo:1});
+ {const f5=newForm('f5','مسار 1');f5.demo=1;f5.v.sup='أحمد الزهراني';f5.v.shift='الأولى';f5.t.chk.forEach((r,i)=>{r.st=i==3?'غير مطابق':'مطابق';r.ts='ناجح';r.ok=i==3?'لا':'نعم';if(i==3)r.note='4 طفايات منتهية الصلاحية'});f5.v.dec='جاهز بشروط';f5.v.notes='• تجديد الطفايات قبل بدء التشغيل';f5.updated=new Date().toISOString();D.forms.push(f5);
+ const f12=newForm('f12','مسار 2');f12.demo=1;f12.v.loc='بوابة 3 – ساحة الانتظار';f12.v.esc='P2';f12.v.by='خالد العتيبي';f12.v.desc='عطل في لوحة إنذار الحريق بالمبنى الإداري';f12.v.imp='لا توجد إصابات';f12.v.tn='09:10';f12.v.tc='10:30';f12.v.act='• عزل اللوحة وإبلاغ الصيانة\n• تكليف مراقب حريق مؤقت';f12.v.ev=['محضر'];f12.updated=new Date().toISOString();D.forms.push(f12)}
  await persist();toast('أُضيفت بيانات تجريبية ✓');home()}
-const KMAP={assess:'assess',report:'reports',reports:'reports',ready:'ready'};
+const KMAP={assess:'assess',report:'reports',reports:'reports',ready:'ready',forms:'forms'};
 async function delRec(k,id){const kind=KMAP[k],arr=D[kind],i=arr.findIndex(x=>x.id==id);if(i<0){toast('هذا السجل غير محفوظ بعد');return}const x=arr[i];
  if(!confirm(`حذف «${x.site||x.location||'سجل'}»${x.locked?' (معتمد ومقفول)':''} نهائيًا من هذا الجهاز؟\nلا يمكن التراجع، والنسخ المحفوظة في الدرايف لا تتأثر.`))return;
  arr.splice(i,1);await persist();toast('تم الحذف ✓');home()}
-async function resetAll(){if(!confirm('سيتم حذف كل الاستمارات والتقارير وسجل المخاطر من هذا الجهاز، وتصفير العدادات.\nالإعدادات والنسخ المحفوظة في الدرايف لا تتأثر.\n\nهل تريد المتابعة؟'))return;
+async function resetAll(){if(!confirm('سيتم حذف كل الاستمارات والتقارير والنماذج من هذا الجهاز، وتصفير العدادات.\nسجل المخاطر لن يُحذف.\nالإعدادات والنسخ المحفوظة في الدرايف لا تتأثر.\n\nهل تريد المتابعة؟'))return;
  if(prompt('للتأكيد اكتب كلمة: تصفير')!=='تصفير'){toast('لم يتم التصفير');return}
- D={assess:[],risks:[],reports:[],ready:[]};await persist();toast('تم تصفير العدادات ✓');home()}
-async function wipe(){if(!confirm('مسح البيانات التجريبية فقط؟ (اضغطي إلغاء ثم استخدمي الإعدادات لمسح الكل)'))return;for(const k of ['assess','risks','reports','ready'])D[k]=D[k].filter(x=>!x.demo);await persist();toast('تم مسح التجربة ✓');home()}
+ D={assess:[],risks:D.risks,reports:[],ready:[],forms:[]};await persist();toast('تم تصفير العدادات ✓ — سجل المخاطر محفوظ كما هو');home()}
+async function wipe(){if(!confirm('مسح البيانات التجريبية فقط؟ (اضغطي إلغاء ثم استخدمي الإعدادات لمسح الكل)'))return;for(const k of ['assess','risks','reports','ready','forms'])D[k]=(D[k]||[]).filter(x=>!x.demo);await persist();toast('تم مسح التجربة ✓');home()}
+/* ================= GENERIC FORMS ENGINE (نماذج 1، 5–14) ================= */
+const SH=['الأولى','الثانية','الثالثة'];
+const P4=['P1','P2','P3','P4'];
+const GF={
+f1:{no:1,title:'سجل الالتزام النظامي والتراخيص',icon:'📑',secs:[
+ ['t','lic',{cols:[{k:'n',l:'نوع الترخيص / الموافقة'},{k:'src',l:'الجهة المصدرة'},{k:'doc',l:'رقم الوثيقة'},{k:'exp',l:'تاريخ الانتهاء',t:'hijri0'},{k:'note',l:'الملاحظات'}],
+  def:[['محضر مواءمة الدفاع المدني','الدفاع المدني'],['محضر «تسليم» الموقع','النقابة العامة للسيارات'],['تصريح المواقع / الخيام والغرف','كدانة / الدفاع المدني'],['سلامة التمديدات الكهربائية والأعمال الإنشائية','الكهرباء / استشاري'],['تصريح محطة الوقود / التخزين','الدفاع المدني / الطاقة'],['ترخيص العيادة الطبية والإسعاف','وزارة الصحة'],['تصاريح الدخول والتطعيمات للكوادر','الموارد البشرية'],['عقد الحراسات الأمنية','إدارة العقود']],add:true}],
+ ['f',[{k:'route',l:'المسار',t:'route'},{k:'mgr',l:'مدير الأمن والسلامة',def:'@mgr'},{k:'upd',l:'تاريخ التحديث',t:'hijri'}]]
+]},
+f5:{no:5,title:'تقرير الجاهزية للمواقع',icon:'✅',secs:[
+ ['f',[{k:'sup',l:'اسم المشرف'},{k:'route',l:'المسار',t:'route'},{k:'date',l:'تاريخ الفحص',t:'hijri'},{k:'shift',l:'الوردية',t:'radio',o:SH}]],
+ ['h','أولاً: قائمة التحقق من جاهزية المواقع والأنظمة'],
+ ['t','chk',{cols:[{k:'n',l:'النظام / المرفق',t:'s'},{k:'st',l:'حالة الفحص',t:'radio',o:['مطابق','غير مطابق']},{k:'ts',l:'اختبار',t:'radio',o:['ناجح','غير متوفر']},{k:'note',l:'الأعطال / الملاحظات المسجلة'},{k:'ok',l:'جاهز للتشغيل؟',t:'radio',o:['نعم','لا']}],
+  rows:['تطبيق تباعد الحافلات وتحديد مسارات آليات الطوارئ','شبكة الإطفاء والرش الآلي (NFPA/UL/FM)','لوحة ونظام إنذار الحريق','طفايات الحريق اليدوية ومخارج الطوارئ','الإنارة العادية وطوارئ الإخلاء','كاميرات المراقبة (8MP / LPR)','الحراسات والمراقبة','بوابات الدخول والتحكم الأمني','نقاط التبريد والمياه (الإجهاد الحراري)','العيادات والإسعافات الأولية']}],
+ ['h','ثانياً: قرار الجاهزية النهائي والتوصيات'],
+ ['f',[{k:'dec',l:'حالة الجاهزية العامة للموقع',t:'radio',o:['جاهز بالكامل للتشغيل','جاهز بشروط','غير جاهز (يُصعّد P1/P2)'],w:2},{k:'notes',l:'ملاحظات / إجراءات مطلوبة قبل التشغيل',t:'area',w:2}]]
+]},
+f6:{no:6,title:'خطاب ومحضر المواءمة الموسمية',icon:'🤝',secs:[
+ ['f',[{k:'date',l:'تاريخ التنسيق',t:'hijri'},{k:'route',l:'المسار / الموقع',t:'route'},{k:'type',l:'نوع الوثيقة',t:'radio',o:['خطاب تنسيق','محضر اجتماع / فرضية'],w:2}]],
+ ['h','أولاً: جدول بنود التنسيق والمواءمة الموسمية'],
+ ['t','items',{cols:[{k:'p',l:'الجهة المنسق معها'},{k:'s',l:'موضوع التنسيق / الفرضية'},{k:'d',l:'الموعد المحدد'},{k:'r',l:'المسؤول عن المتابعة'},{k:'a',l:'ملاحظات الاعتماد'}],
+  def:[['الإدارة العامة للدفاع المدني','تحديد مقرات الفرق ونقاط الإسناد وخطة الإخلاء'],['النقابة العامة للسيارات (GSC)','اعتماد مصفوفة التصعيد (P1–P4) وقنوات البلاغات'],['شركة دلة لنقل الحجاج','تطبيق حظر أسطوانات الغاز المسال اعتباراً من 1 ذي الحجة'],['إدارة المرور / ترددية القطار','مواءمة مسارات الحركة والطوارئ ونقاط التجمع'],['الصحة / العيادات الميدانية','جاهزية الإسعاف والتعامل مع حالات الإجهاد الحراري'],['تنفيذ الفرضية الموسمية المشتركة','اختبار سرعة الإشعار 5 د لـ (P1) والإخلاء والتواصل'],[],[]],add:true}],
+ ['h','ثانياً: التوصيات ومخرجات المواءمة'],
+ ['f',[{k:'st',l:'حالة المواءمة العامة',t:'radio',o:['مكتملة ومعتمدة','قيد الاستكمال','تتطلب اجتماعاً إلحاقياً'],w:2},{k:'rec',l:'التوصيات / المرفقات (خطابات، محاضر، صور الفرضية)',t:'area',w:2}]],
+ ['sig',['ممثل الجهة المنسق معها','مدير الأمن والسلامة']]
+]},
+f7:{no:7,title:'محضر استلام وتسليم الوردية',icon:'🔄',secs:[
+ ['f',[{k:'sup',l:'اسم المراقب / المشرف'},{k:'route',l:'المسار / الموقع',t:'route'},{k:'date',l:'تاريخ اليوم',t:'hijri'},{k:'shift',l:'الوردية',t:'radio',o:SH}]],
+ ['h','أولاً: استلام وتسليم العهد والأجهزة الميدانية'],
+ ['t','items',{cols:[{k:'n',l:'العهدة / البند'},{k:'q',l:'العدد المسلم',t:'num'},{k:'st',l:'الحالة الفنية',t:'radio',o:['سليم','عطلان']},{k:'note',l:'الملاحظات / النواقص'},{k:'m',l:'مطابقة الاستلام',t:'radio',o:['مطابق','فرق']}],def:[[],[],[]],add:true}],
+ ['h','ثانياً: البلاغات المفتوحة والمهام المرحّلة للوردية التالية'],
+ ['f',[{k:'open',l:'البلاغات المفتوحة مع تحديد التصعيد (P1-P4)',t:'area',w:2},{k:'cov',l:'حالة تغطية البوابات والبدلاء عند التسليم',t:'radio',o:['تغطية كاملة','لا توجد مواقع','يوجد نقص / بديل تحت الاستدعاء'],w:2},{k:'dir',l:'توجيهات هامة للوردية المستلمة',t:'area',w:2}]],
+ ['sig',['المشرف المسلِّم – الوردية المنتهية','المشرف المستلِم – الوردية الجديدة','اعتماد مدير الأمن والسلامة']]
+]},
+f8:{no:8,title:'محضر تقصير الحراسات الأمنية',icon:'🛡️',secs:[
+ ['f',[{k:'route',l:'المسار / الموقع',t:'route'},{k:'date',l:'التاريخ',t:'hijri'},{k:'shift',l:'الوردية',t:'radio',o:SH,w:2}]],
+ ['h','أولاً: كشف الغياب والتغطية الميدانية (البدلاء)'],
+ ['t','g',{cols:[{k:'n',l:'اسم الحارس الأمني'},{k:'gate',l:'البوابة / الموقع'},{k:'att',l:'حالة الحضور',t:'radio',o:['حاضر','متغيب','بديل']},{k:'sub',l:'اسم البديل'},{k:'id',l:'الزي والبطاقة / الهوية',t:'radio',o:['مطابق','ناقص']},{k:'note',l:'ملاحظات الوردية'},{k:'doc',l:'التوثيق'}],def:[[],[],[],[],[]],add:true}],
+ ['h','ثانياً: ملخص التغطية والالتزام بالضوابط'],
+ ['f',[{k:'plan',l:'العدد المقرر',t:'num'},{k:'pres',l:'الحاضر',t:'num'},{k:'subs',l:'البدلاء',t:'num'},{k:'short',l:'النقص',t:'num'},{k:'days',l:'عدد أيام التغيب',t:'num'},
+  {k:'sa',l:'الالتزام بالسعودة وعدم ترك البوابات',t:'radio',o:['لا توجد بوابات شاغرة خلال الوردية','مخالفة مرصودة'],w:2},{k:'act',l:'الإجراءات المتخذة عند الغياب أو التأخير',t:'area',w:2}]],
+ ['sig',['مشرف شركة الحراسات','اعتماد مدير الأمن والسلامة']]
+]},
+f9:{no:9,title:'نموذج تصريح العمل (PTW)',icon:'🦺',secs:[
+ ['f',[{k:'route',l:'المسار',t:'route'},{k:'site',l:'الموقع'},{k:'date',l:'تاريخ التنفيذ',t:'hijri'},{k:'from',l:'المدة من',t:'time'},{k:'to',l:'إلى',t:'time'},{k:'shift',l:'الوردية',t:'radio',o:SH},{k:'appr',l:'معتمد التصريح (المشرف)',w:2}]],
+ ['h','أولاً: نوع العمل الخطير وضوابط العزل ومعدات الوقاية (PPE)'],
+ ['t','w',{cols:[{k:'n',l:'البند / نوع العمل',t:'s'},{k:'c',l:'التحقق / الضابط المطلوب',t:'s2'},{k:'st',l:'الحالة',t:'multi',o:['ينطبق','مكتمل']},{k:'note',l:'ملاحظات التنفيذ'}],
+  rows:[['أعمال ساخنة (لحام / قطع / تجليخ)','إبعاد المواد القابلة للاشتعال وتوفير طفاية ومراقب حريق'],['أعمال كهربائية / لوحات وتوزيع','فصل التيار، قفل وعزل (LOTO)، وفحص الجهد'],['العمل على المرتفعات','فحص السقالات/السلالم، حزام الأمان، وتأمين محيط السقوط'],['الحفريات والخدمات المدفونة','تحديد المسارات، تدعيم الجوانب، وحواجز تحذيرية'],['معدات الوقاية الشخصية (PPE)','خوذة، أحذية سلامة، نظارات، قفازات، وسترة عاكسة'],['حظر الغاز المسال والمواد الخطرة','التحقق من خلو الموقع من أسطوانات الغاز من 1 ذي الحجة']]}],
+ ['h','ثانياً: وصف العمل وإغلاق التصريح'],
+ ['f',[{k:'desc',l:'وصف العمل والمقاول المنفذ',t:'area',w:2},{k:'close',l:'إقرار إغلاق التصريح بعد الانتهاء',t:'multi',o:['تم إزالة المعدات وتنظيف الموقع','إعادة التيار / الخدمة','تصعيد P1/P2 عند وجود مخالفة'],w:2}]],
+ ['sig',['طالب التصريح / المنفذ','مراقب السلامة (مراجعة)']]
+]},
+f10:{no:10,title:'نموذج الرصد الميداني الدوري',icon:'🔍',secs:[
+ ['f',[{k:'date',l:'التاريخ',t:'hijri'},{k:'route',l:'المسار',t:'route'},{k:'shift',l:'الوردية',t:'radio',o:SH},{k:'time',l:'الوقت',t:'time'}]],
+ ['h','أولاً: سجل الرصد الميداني والمطابقة'],
+ ['t','c',{cols:[{k:'n',l:'نقطة التفتيش / البند',t:'s'},{k:'m',l:'المطابقة',t:'radio',o:['مطابق','ملاحظة']},{k:'a',l:'الإجراء الفوري / التصعيد'}],
+  rows:['مخارج الطوارئ ومسارات الإخلاء','طفايات الحريق وشبكة الإطفاء','التكديس والتخزين وسلامة الممرات','منع الطبخ والغاز المسال / المواد الخطرة','الإنارة ولوحات الإرشاد والتجمع','التوصيلات الكهربائية واللوحات',['حظر الغاز (من 1 ذي الحجة)',{m:['خالٍ','مخالفة (P1)']}]]}],
+ ['h','ثانياً: خانات إدراج الصور'],
+ ['ph',{tags:['قبل المعالجة / رصد الحالة','بعد المعالجة / دليل الإغلاق']}],
+ ['sig',['المشرف الميداني']]
+]},
+f11:{no:11,title:'متابعة الإجهاد الحراري والوقاية',icon:'🌡️',secs:[
+ ['f',[{k:'route',l:'المسار / الموقع',t:'route'},{k:'date',l:'التاريخ',t:'hijri'},{k:'time',l:'الوقت',t:'time'},{k:'temp',l:'درجة الحرارة (°م)',t:'num'}]],
+ ['h','أولاً: قائمة التحقق من إجراءات الوقاية من الإجهاد الحراري'],
+ ['t','c',{cols:[{k:'n',l:'نقطة التفتيش / الموقع',t:'s'},{k:'w',l:'نقاط التبريد والمياه',t:'radio',o:['متوفر','نقص']},{k:'r',l:'فترات الراحة والتظليل',t:'radio',o:['مطبق','ملاحظة']},{k:'p',l:'معدات الوقاية (PPE)',t:'radio',o:['مطابق','ناقص']},{k:'note',l:'حالات مسجلة / ملاحظات'}],
+  rows:['البوابات ونقاط الفرز والتحكم','ساحات انتظار الحافلات ومسارات الترددية','موقع ترددية القطار ونقاط التجمع','ورش الصيانة ومناطق العمل الميداني','مرافق السكن والخدمات والعيادات','فرق الطوارئ والإشراف الميداني']}],
+ ['h','ثانياً: رصد الحالات والإجراءات الإسعافية والتصعيد'],
+ ['f',[{k:'cases',l:'حالات الإجهاد الحراري المسجلة',t:'radio',o:['لا يوجد','يوجد']},{k:'cnt',l:'العدد',t:'num'},{k:'ref',l:'إحالة للعيادة',t:'radio',o:['نعم','لا']},{k:'esc',l:'مستوى التصعيد والإجراء المتخذ',t:'radio',o:P4},{k:'rec',l:'التوصيات والملاحظات الميدانية',t:'area',w:2}]],
+ ['sig',['مراقب السلامة','المشرف الميداني']]
+]},
+f12:{no:12,title:'بلاغ وتصعيد حادث / خطر (P1–P4)',icon:'🚨',secs:[
+ ['f',[{k:'route',l:'المسار',t:'route'},{k:'loc',l:'موقع البلاغ (وصفي)'},{k:'date',l:'تاريخ الرصد',t:'hijri'},{k:'time',l:'وقت الرصد',t:'time'},{k:'esc',l:'مستوى التصعيد',t:'radio',o:P4},{k:'by',l:'منشأ البلاغ (المشرف)'}]],
+ ['h','أولاً: مصفوفة التصعيد والمهل الزمنية المعتمدة (SLA)'],
+ ['info',{cols:['المستوى','الوصف / أمثلة','زمن الإشعار الأولي','زمن الاحتواء والإغلاق','الجهة المبلَّغة'],rows:[
+  ['P1 حرج','حريق، إصابة جسيمة، خطر مباشر على الأرواح، مخالفة غاز مسال','5 دقائق','ساعتان','مدير الأمن والسلامة + المشرف + الطوارئ'],
+  ['P2 مرتفع','عطل أنظمة إنذار/إطفاء، اختراق بوابة، خطر تشغيلي مرتفع','15–30 دقيقة','4 ساعات','مدير الأمن والسلامة + المشرف'],
+  ['P3 متوسط','ملاحظة صيانة أو سلامة غير حرجة، نقص معدات احتياطية','خلال الوردية','8 ساعات','المشرف الميداني + الصيانة'],
+  ['P4 منخفض','ملاحظة شكلية أو تحسينية لا تشكل خطراً فورياً','التقرير الأسبوعي','مجدول','مراقب السلامة']]}],
+ ['h','ثانياً: تفاصيل البلاغ وإجراءات الاحتواء والإغلاق'],
+ ['f',[{k:'desc',l:'وصف الحادث / الخطر المرصود',t:'area',w:2},{k:'imp',l:'الأثر / الإصابات أو الأضرار',t:'radio',o:['لا توجد إصابات','يوجد']},{k:'impd',l:'التفاصيل'},
+  {k:'tn',l:'وقت الإشعار',t:'time'},{k:'tc',l:'وقت الاحتواء',t:'time'},{k:'tx',l:'وقت الإغلاق',t:'time'},{k:'act',l:'الإجراءات الفورية والتصحيحية',t:'area',w:2},
+  {k:'ev',l:'دليل الإغلاق',t:'multi',o:['محضر','قيد الاستكمال','محال لسجل المخاطر (Risk Register)'],w:2}]],
+ ['ph',{tags:['قبل','بعد']}]
+]},
+f13:{no:13,title:'بلاغ وتقرير حادث ميداني',icon:'🚌',secs:[
+ ['f',[{k:'inc',l:'رقم البلاغ',def:'@inc'},{k:'date',l:'تاريخ الرصد',t:'hijri'},{k:'time',l:'وقت الرصد',t:'time'},{k:'bus',l:'رقم الحافلة'},{k:'shift',l:'الوردية',t:'radio',o:SH,w:2}]],
+ ['h','أولاً: الموقع والنطاق التشغيلي'],
+ ['f',[{k:'route',l:'المسار / القطاع',t:'route'},{k:'sector',l:'القطاع التفصيلي',t:'radio',o:['مسار (1-أ)','مسار (1-ب)','مسار (2)','مسار (3)','ترددية القطار','مقر سكن/خدمات','مخزن حافلات'],w:2},{k:'pt',l:'نقطة التمركز / المعلم الأقرب',w:2},{k:'co',l:'الشركة الناقلة'},{k:'drv',l:'السائق'},{k:'prm',l:'رقم التصريح'}]],
+ ['h','ثانياً: تصنيف الحادث ومستوى الخطورة والتصعيد'],
+ ['f',[{k:'type',l:'نوع الحادث',t:'radio',o:['حادث مروري / تصادم','حريق / تسرب وقود / مصدر اشتعال','عطل فني / ميكانيكي مفاجئ','حالة صحية طارئة (إجهاد حراري / إغماء)','اختراق أمني / دخول غير مصرح','إغلاق مخرج طوارئ / خطر كهربائي','أخرى'],w:2},{k:'typeo',l:'أخرى (حدد)',w:2},
+  {k:'esc',l:'مستوى التصعيد (P1–P4)',t:'radio',o:['P1 (حرج / طوارئ): إشعار 5 دقائق، احتواء خلال ساعتين','P2 (مرتفع): إيقاف فوري للعمل (Stop Work) / تدخل عاجل','P3 (متوسط): معالجة تنسيقية وتوثيق','P4 (طبيعي): متابعة تشغيلية ضمن الوردية'],w:2}]],
+ ['h','ثالثاً: وصف الحادث والأضرار والأثر التشغيلي'],
+ ['f',[{k:'sum',l:'ملخص الحادث (ماذا حدث، وكيف، ومن المتأثرون)',t:'area',w:2},{k:'inj',l:'الإصابات البشرية',t:'radio',o:['لا يوجد','إصابة بسيطة','إصابة متوسطة/خطيرة']},{k:'injn',l:'العدد',t:'num'},
+  {k:'dmg',l:'الأضرار المادية وأثر التشغيل',t:'multi',o:['توقف مسار','تلفيات بالحافلة/المرفق','لا يوجد']},{k:'dmgn',l:'ملاحظات'}]],
+ ['h','رابعاً: إجراءات الاستجابة الفورية والمرفقات'],
+ ['f',[{k:'resp',l:'الإجراءات المتخذة',t:'multi',o:['إبلاغ الجهات المختصة فوراً','تأمين الموقع وإخلاء الركاب / الأفراد إلى منطقة آمنة وتفعيل مسارات الطوارئ','طلب حافلة بديلة / سائق بديل من أقرب مركز إسناد واستدعاء الونش / الورشة (SLA: 8 ساعات)','تفعيل صلاحية إيقاف العمل (Stop Work) للمخالفات الحرجة / P2 حتى استيفاء PTW والمعالجة'],w:2},
+  {k:'auth',l:'الجهات المبلَّغة',t:'multi',o:['الدفاع المدني','الهلال الأحمر','المرور / الأمن العام'],w:2},{k:'att',l:'المرفقات',t:'multi',o:['صور فوتوغرافية (الوقت/الموقع)','محضر أمني','تصريح عمل (PTW)'],w:2}]],
+ ['ph',{}],
+ ['h','خامساً: التوثيق والاعتماد والتصعيد'],
+ ['sig',['المشرف الميداني / مشرف الوردية','مدير الأمن والسلامة']]
+]},
+f14:{no:14,title:'محضر التسليم والإخلاء النهائي',icon:'🏁',secs:[
+ ['f',[{k:'route',l:'المسار',t:'route'},{k:'date',l:'تاريخ التنفيذ',t:'hijri'}]],
+ ['h','أولاً: قائمة التحقق من الاستلام أو الإخلاء النهائي'],
+ ['t','c',{cols:[{k:'n',l:'البند / الملف',t:'s'},{k:'a',l:'As-Built والضمانات',t:'radio',o:['مكتمل','ناقص']},{k:'h',l:'تسليم العهد والسجلات',t:'radio',o:['مسلّم','ملاحظة']},{k:'m',l:'المطابقة النهائية',t:'radio',o:['مطابق','غير مطابق']},{k:'note',l:'ملاحظات اللجنة'}],
+  rows:['التراخيص وموافقات الدفاع المدني والجهات ذات العلاقة','أنظمة الإطفاء والإنذار','منظومة الكاميرات (8MP/LPR/VMS/UPS)','سجلات المخاطر والإغلاق','نماذج التشغيل والورديات والبوابات','إخلاء الموقع وخلوه من الغاز المسال والمخلفات','العهد الميدانية والأجهزة والمفاتيح','المخططات التنفيذية والضمانات والاعتمادات']}],
+ ['h','ثانياً: قرار اللجنة والتوصيات النهائية'],
+ ['f',[{k:'dec',l:'قرار الفحص والاستلام / الإخلاء',t:'radio',o:['معتمد بالكامل','معتمد مع تحفظات / التزامات لاحقة','غير معتمد يتطلب استكمال'],w:2},{k:'notes',l:'ملاحظات اللجنة / المرفقات المعتمدة',t:'area',w:2}]],
+ ['sig',['عضو اللجنة / ممثل النقابة','مدير الأمن والسلامة','اعتماد مدير المشروع']]
+]}
+};
+/* ترتيب النماذج كما في ملفات المهندس */
+const FORMS=[
+ {id:'f1'},{id:'assess',no:2,title:'استمارة تقييم السلامة',icon:'📋'},{id:'risks',no:3,title:'سجل المخاطر',icon:'⚠️'},{id:'report',no:4,title:'تقرير المخاطر',icon:'📊'},
+ {id:'f5'},{id:'f6'},{id:'f7'},{id:'f8'},{id:'f9'},{id:'f10'},{id:'f11'},{id:'f12'},{id:'f13'},{id:'f14'},
+ {id:'ready',no:null,title:'تقرير زيارة موقع (مصوّر)',icon:'📸'}
+].map(f=>GF[f.id]?{id:f.id,...GF[f.id]}:f);
+const ROUTES=()=>S.routes||['مسار 1','مسار 2','مسار 3','محطة قطار المشاعر'];
+function routeOf(x){if(!x)return'غير محدد';if(x.route)return x.route;const s=String(x.site||x.location||'');
+ const m=s.match(/مسار\s*\(?\s*([1-3١-٣])/);if(m)return'مسار '+('١٢٣'.includes(m[1])?'١٢٣'.indexOf(m[1])+1:m[1]);if(/قطار|المشاعر/.test(s))return'محطة قطار المشاعر';return'غير محدد'}
+function hijriToday(){try{const p=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date());const g=t=>(p.find(x=>x.type==t)||{}).value;return`${g('year').replace(/\D/g,'')}/${g('month')}/${g('day')}هـ`}catch(e){return''}}
+function newForm(fid,route){const f=GF[fid];const r={id:uid(),fid,route:route||'',v:{},t:{},sig:{},photos:[],min:{mode:'',text:'',photos:[]},updated:''};
+ f.secs.forEach(([ty,a,b])=>{if(ty=='f')a.forEach(x=>{if(x.t=='hijri')r.v[x.k]=hijriToday();if(x.def=='@mgr')r.v[x.k]=S.manager;if(x.def=='@inc')r.v[x.k]='INC-1448-'+String((D.forms||[]).filter(z=>z.fid=='f13').length+1).padStart(3,'0')});
+  if(ty=='t'){r.t[a]=b.rows?b.rows.map(()=>({})):(b.def||[[]]).map(d=>{const o={};b.cols.forEach((c,i)=>{if(d[i]!=null)o[c.k]=d[i]});return o})}
+  if(ty=='sig')a.forEach(role=>{if(/مدير الأمن والسلامة/.test(role))r.sig[role]=S.manager})});
+ if(route)r.v.route=route;return r}
+/* ---------- editor ---------- */
+const optBtns=(name,opts,val,multi)=>`<div class="opts" data-o="${name}" data-m="${multi?1:0}">${opts.map(o=>{const on=multi?(val||[]).includes(o):val==o;return`<button type="button" class="${on?'on':''}" data-val="${esc(o)}">${esc(o)}</button>`}).join('')}</div>`;
+function fieldInput(x,v,path){const val=v??'';switch(x.t){
+ case 'area':return`<textarea data-p="${path}">${esc(val)}</textarea><button class="ai" data-ai="${path}">✨ حسّن الصياغة</button>`;
+ case 'radio':return optBtns(path,x.o,val,false);
+ case 'multi':return optBtns(path,x.o,val,true);
+ case 'time':return`<input type="time" data-p="${path}" value="${esc(val)}">`;
+ case 'num':return`<input type="number" inputmode="numeric" data-p="${path}" value="${esc(val)}">`;
+ case 'route':return`<select data-p="${path}"><option value="">— اختر —</option>${ROUTES().map(o=>`<option ${o==val?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+ case 'hijri':case 'hijri0':return`<input data-p="${path}" value="${esc(val)}" placeholder="1448/__/__هـ">`;
+ default:return`<input data-p="${path}" value="${esc(val)}">`}}
+function openForm(fid,arg,route){
+ const f=GF[fid];const rec=(arg&&typeof arg=='object')?arg:((arg&&(D.forms||[]).find(x=>x.id==arg))||newForm(fid,route));cur=rec;tab('');$('#app').classList.remove('locked');
+ let h=`<div class="panel"><h2>${f.icon} نموذج ${f.no}: ${f.title}</h2><p class="muted" style="margin-top:-6px">عبّئي الخانات ثم «حفظ»، ومن «المعاينة والمخرجات» يطلع النموذج بالإخراج الرسمي.</p></div><div class="panel">`;
+ f.secs.forEach(([ty,a,b],si)=>{
+  if(ty=='h')h+=`<h3 class="gh">${a}</h3>`;
+  if(ty=='f')h+=`<div class="gfg">${a.map(x=>`<div class="${x.w==2||x.t=='area'?'full':''}"><label>${x.l}</label>${fieldInput(x,x.k=='route'?(rec.v.route||rec.route):rec.v[x.k],'v.'+x.k)}</div>`).join('')}</div>`;
+  if(ty=='info')h+=`<div class="muted" style="margin:6px 0 12px">جدول مرجعي ثابت يظهر في المخرج: مصفوفة التصعيد P1–P4 وأزمنة الإشعار والاحتواء.</div>`;
+  if(ty=='t'){const rows=rec.t[a]||[];h+=`<div class="gtab">`;rows.forEach((row,ri)=>{const lab=b.rows?(Array.isArray(b.rows[ri])?b.rows[ri][0]:b.rows[ri]):'';const fixed=b.rows&&Array.isArray(b.rows[ri])&&typeof b.rows[ri][1]=='string'?b.rows[ri][1]:'';const ov=b.rows&&Array.isArray(b.rows[ri])&&typeof b.rows[ri][1]=='object'?b.rows[ri][1]:{};
+    h+=`<div class="gr"><div class="grh"><b>${ri+1}. ${esc(lab)}</b>${b.add?`<button class="btn sm s" style="color:#c62828;border-color:#c62828" data-delrow="${a}|${ri}">حذف الصف</button>`:''}</div>${fixed?`<div class="muted">${esc(fixed)}</div>`:''}<div class="gfg">`;
+    b.cols.forEach(c=>{if(c.t=='s'||c.t=='s2')return;const cc=ov[c.k]?{...c,o:ov[c.k]}:c;h+=`<div class="${c.t=='radio'||c.t=='multi'?'':''}"><label>${c.l}</label>${fieldInput(cc,row[c.k],`t.${a}.${ri}.${c.k}`)}</div>`});
+    h+=`</div></div>`});
+   if(b.add)h+=`<button class="btn sm" data-addrow="${a}">+ إضافة صف</button>`;h+=`</div>`}
+  if(ty=='ph')h+=`<h3 class="gh">الصور</h3><div id="gph"></div>`;
+  if(ty=='sig')h+=`<h3 class="gh">التوقيعات</h3><div class="gfg">${a.map(role=>`<div><label>${role} – الاسم</label><input data-p="sig.${role}" value="${esc(rec.sig[role]||'')}"></div>`).join('')}</div>`;
+ });
+ h+=`</div><div class="panel"><h2>📝 المحضر</h2><p class="muted" style="margin-top:-6px">اختاري طريقة المحضر: يُكتب إلكترونيًا هنا، أو يُطبع النموذج فارغًا ويُعبّأ باليد ثم يُصوَّر ويُرفع.</p>
+  ${optBtns('min.mode',['محضر إلكتروني','محضر ورقي مصوّر'],rec.min.mode,false)}
+  <div id="minE" style="display:${rec.min.mode=='محضر إلكتروني'?'block':'none'}"><label>نص المحضر</label><textarea data-p="min.text" style="min-height:140px">${esc(rec.min.text)}</textarea><button class="ai" data-ai="min.text">✨ حسّن الصياغة</button></div>
+  <div id="minP" style="display:${rec.min.mode=='محضر ورقي مصوّر'?'block':'none'}"><button class="btn sm gold" id="printBlank">🖨️ طباعة النموذج فارغًا</button><p class="muted">بعد التعبئة والتوقيع صوّري الورقة وارفعيها:</p><div id="minph"></div></div></div>`;
+ $('#app').innerHTML=h;
+ if($('#gph'))$('#gph').appendChild(photoBlockCap(rec.photos,(f.secs.find(s=>s[0]=='ph')[1]||{}).tags));
+ $('#minph').appendChild(photoBlockCap(rec.min.photos));
+ $('#printBlank').onclick=()=>preview(docGeneric(newForm(fid,rec.v.route)),f.title,null,'reg');
+ const setP=(p,val)=>{const k=p.split('.');let o=rec;for(let i=0;i<k.length-1;i++){o=o[k[i]]=o[k[i]]??{}}o[k[k.length-1]]=val;if(p=='v.route')rec.route=val};
+ const getP=p=>p.split('.').reduce((o,k)=>o?.[k],rec);
+ $('#app').oninput=$('#app').onchange=e=>{const p=e.target.dataset.p;if(p)setP(p,e.target.value)};
+ $('#app').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  const g=b.parentElement;if(g&&g.dataset.o){const p=g.dataset.o,m=g.dataset.m=='1',v=b.dataset.val;let cur=getP(p);
+   if(m){cur=Array.isArray(cur)?cur:[];cur=cur.includes(v)?cur.filter(x=>x!=v):[...cur,v]}else cur=cur==v?'':v;setP(p,cur);
+   [...g.children].forEach(x=>x.classList.toggle('on',m?cur.includes(x.dataset.val):x.dataset.val==cur));
+   if(p=='min.mode'){$('#minE').style.display=cur=='محضر إلكتروني'?'block':'none';$('#minP').style.display=cur=='محضر ورقي مصوّر'?'block':'none'}return}
+  if(b.dataset.addrow){(rec.t[b.dataset.addrow]=rec.t[b.dataset.addrow]||[]).push({});openForm(fid,rec);return}
+  if(b.dataset.delrow){const[k,i]=b.dataset.delrow.split('|');if(!confirm('حذف هذا الصف؟'))return;rec.t[k].splice(+i,1);openForm(fid,rec);return}
+  if(b.dataset.ai){const el=document.querySelector(`[data-p="${b.dataset.ai}"]`);await aiField(el);setP(b.dataset.ai,el.value)}};
+ lockUI('forms',rec);
+ setBar([['🗑️ حذف','s',()=>delRec('forms',rec.id)],['🆕 جديد','s',()=>openForm(fid,null,rec.v.route)],['💾 حفظ','',()=>saveRec('forms',rec)],[rec.locked?'🔓 فتح':'🔒 اعتماد','gold',()=>toggleLock('forms',rec,r=>openForm(fid,r))],['👁️ المعاينة والمخرجات','o',()=>preview(docGeneric(rec),f.title,{...rec,site:rec.v.route||rec.route},'forms')]]);
+ window.scrollTo(0,0);
+}
+function photoBlockCap(arr,tags){const wrap=document.createElement('div');
+ wrap.innerHTML=`<label class="btn s sm" style="display:inline-block;cursor:pointer">📷 إضافة صور<input type="file" accept="image/*" multiple style="display:none"></label><div class="pcl"></div>`;
+ const box=wrap.querySelector('.pcl');
+ const draw=()=>{box.innerHTML='';arr.forEach((p,i)=>{const d=document.createElement('div');d.className='pci';d.innerHTML=`<img src="${p.src}"><div>${tags?`<select>${tags.map(t=>`<option ${t==p.tag?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}<input placeholder="الوصف / الموقع" value="${esc(p.cap||'')}"><button class="btn sm s" style="color:#c62828;border-color:#c62828">حذف</button></div>`;
+  const sel=d.querySelector('select');if(sel)sel.onchange=()=>p.tag=sel.value;d.querySelector('input').oninput=e=>p.cap=e.target.value;d.querySelector('button').onclick=()=>{arr.splice(i,1);draw()};box.appendChild(d)})};
+ wrap.querySelector('input[type=file]').onchange=async e=>{const imgs=await readPhotos(e.target.files);imgs.forEach((s,k)=>arr.push({src:s,cap:'',tag:tags?tags[(arr.length)%tags.length]:''}));draw();e.target.value=''};
+ draw();return wrap}
+/* ---------- output (paginated A4) ---------- */
+const box=(opts,val,multi)=>`<span class="obx">${opts.map(o=>{const on=multi?(val||[]).includes(o):val==o;return`<span class="ob${on?' on':''}"><span class="chk ${on?'x':''}">${on?'✓':''}</span> ${esc(o)}</span>`}).join('')}</span>`;
+function cellOut(c,v){if(c.t=='radio')return box(c.o,v,false);if(c.t=='multi')return box(c.o,v,true);return esc(v??'')}
+function docGeneric(rec){const f=GF[rec.fid];const blocks=[];
+ f.secs.forEach(([ty,a,b])=>{
+  if(ty=='h')blocks.push({html:`<div class="gsec">${a}</div>`,keep:1});
+  if(ty=='f'){let cells=[],rows=[];const flush=()=>{if(cells.length){rows.push(`<tr>${cells.join('')}${cells.length<2?'<td class="gl"></td><td></td>':''}</tr>`);cells=[]}};
+   a.forEach(x=>{const v=x.k=='route'?(rec.v.route||rec.route):rec.v[x.k];const val=x.t=='radio'?box(x.o,v,false):x.t=='multi'?box(x.o,v,true):`<span class="pre">${esc(v??'')}</span>`;
+    if(x.w==2||x.t=='area'){flush();rows.push(`<tr><td class="gl">${x.l}</td><td colspan="3" class="gv" style="${x.t=='area'?'height:'+(v?'auto':'70px'):''}">${val}</td></tr>`)}else{cells.push(`<td class="gl">${x.l}</td><td class="gv">${val}</td>`);if(cells.length==2)flush()}});flush();
+   rows.forEach(r=>blocks.push({table:'<table class="dt gt"><colgroup><col style="width:19%"><col style="width:31%"><col style="width:19%"><col style="width:31%"></colgroup>',head:'',row:r}))}
+  if(ty=='info'){const head=`<tr class="gl">${a.cols.map(c=>`<th>${c}</th>`).join('')}</tr>`;a.rows.forEach(r=>blocks.push({table:'<table class="dt gt">',head,row:`<tr>${r.map((c,i)=>`<td style="${i==0?'font-weight:800;white-space:nowrap':''}">${esc(c)}</td>`).join('')}</tr>`}))}
+  if(ty=='t'){const cols=b.cols;const head=`<tr class="gl"><th style="width:28px">م</th>${cols.map(c=>`<th>${c.l}</th>`).join('')}</tr>`;
+   (rec.t[a]||[]).forEach((row,ri)=>{const r=b.rows?b.rows[ri]:null;const lab=r?(Array.isArray(r)?r[0]:r):'';const fixed=r&&Array.isArray(r)&&typeof r[1]=='string'?r[1]:'';const ov=r&&Array.isArray(r)&&typeof r[1]=='object'?r[1]:{};
+    blocks.push({table:'<table class="dt gt">',head,row:`<tr><td>${ri+1}</td>${cols.map(c=>{if(c.t=='s')return`<td class="it">${esc(lab)}</td>`;if(c.t=='s2')return`<td style="font-size:12.5px">${esc(fixed)}</td>`;const cc=ov[c.k]?{...c,o:ov[c.k]}:c;return`<td>${cellOut(cc,row[c.k])}</td>`}).join('')}</tr>`})})}
+  if(ty=='ph'){for(let i=0;i<rec.photos.length;i+=2)blocks.push({html:`<div class="gph">${rec.photos.slice(i,i+2).map((p,k)=>`<figure><img src="${p.src}"><figcaption><b>${esc(p.tag||('صورة '+(i+k+1)))}</b>${p.cap?' — '+esc(p.cap):''}</figcaption></figure>`).join('')}</div>`});
+   if(!rec.photos.length)blocks.push({html:`<div class="gph empty"><figure><div class="ph0">مساحة الصورة</div><figcaption>${esc((a.tags||[])[0]||'صورة')}</figcaption></figure><figure><div class="ph0">مساحة الصورة</div><figcaption>${esc((a.tags||[])[1]||'صورة')}</figcaption></figure></div>`})}
+  if(ty=='sig')blocks.push({html:`<table class="dt gt gsig"><tr class="gl">${a.map(r=>`<th>${r}</th>`).join('')}</tr><tr>${a.map(r=>`<td><div>الاسم: <b>${esc(rec.sig[r]||'')}</b></div><div>التوقيع: <span class="sl"></span></div><div>التاريخ: <span class="sl"></span></div></td>`).join('')}</tr></table>`});
+ });
+ if(rec.min&&rec.min.mode=='محضر إلكتروني'&&rec.min.text)blocks.push({html:`<div class="gsec">المحضر</div><table class="dt gt"><tr><td class="pre gv" style="text-align:right;padding:10px 12px;line-height:1.9">${esc(rec.min.text)}</td></tr></table>`});
+ if(rec.min&&rec.min.mode=='محضر ورقي مصوّر'&&rec.min.photos.length){rec.min.photos.forEach((p,i)=>blocks.push({html:`${i==0?'<div class="gsec">المحضر الورقي المصوّر</div>':''}<div class="gmin"><img src="${p.src}">${p.cap?`<div class="muted">${esc(p.cap)}</div>`:''}</div>`,newPage:1}))}
+ return paginate(f.title,f.no,blocks)}
+function paginate(title,no,blocks){
+ const host=document.createElement('div');host.style.cssText='position:absolute;left:-99999px;top:0;width:794px';document.body.appendChild(host);
+ const pages=[];const newPage=()=>{const d=document.createElement('div');d.className='doc a4 flex gdoc';d.innerHTML=hdr(title).replace('<div class="rsub">',`<div class="rsub">نموذج رقم ${no} — `)+'<div class="pc"></div>';host.appendChild(d);pages.push(d);return d.querySelector('.pc')};
+ let pc=newPage();const over=()=>pc.scrollHeight>pc.clientHeight+1;let lastTable=null,lastKey='',pendingKeep=null;
+ for(const b of blocks){
+  if(b.newPage&&pc.children.length){pc=newPage();lastTable=null}
+  if(b.table){const key=b.table+b.head;if(!lastTable||lastKey!==key||lastTable.parentElement!==pc){const t=document.createElement('div');t.innerHTML=b.table+b.head+'</table>';lastTable=t.firstElementChild;pc.appendChild(lastTable);lastKey=key}
+   const tb=lastTable.tBodies[lastTable.tBodies.length-1]||lastTable;const tmp=document.createElement('tbody');tmp.innerHTML=b.row;const tr=tmp.firstElementChild;lastTable.appendChild(tr);
+   if(over()){tr.remove();const keep=lastTable.previousElementSibling&&lastTable.previousElementSibling.classList.contains('gsec')&&lastTable.rows.length<=(b.head?1:0)?lastTable.previousElementSibling:null;
+    if(lastTable.rows.length<=(b.head?1:0))lastTable.remove();pc=newPage();if(keep)pc.appendChild(keep);const t=document.createElement('div');t.innerHTML=b.table+b.head+'</table>';lastTable=t.firstElementChild;pc.appendChild(lastTable);lastTable.appendChild(tr)}
+   continue}
+  lastTable=null;const t=document.createElement('div');t.innerHTML=b.html;const el=t.firstElementChild?t.children.length>1?t:t.firstElementChild:t;pc.appendChild(el);
+  if(over()&&pc.children.length>1){el.remove();const prev=pc.lastElementChild;pc=newPage();if(prev&&prev.classList&&prev.classList.contains('gsec')){pc.appendChild(prev)}pc.appendChild(el)}}
+ pages.forEach(p=>{const pc=p.querySelector('.pc');if(!pc.children.length)p.remove()});
+ const html=pages.filter(p=>p.isConnected).map(p=>p.outerHTML).join('');host.remove();return html}
+/* ---------- saved records by route ---------- */
+function recsOf(id,route){const R=x=>!route||routeOf(x)==route;
+ if(GF[id])return(D.forms||[]).filter(x=>x.fid==id&&R(x));if(id=='assess')return D.assess.filter(R);if(id=='report')return D.reports.filter(R);if(id=='ready')return D.ready.filter(R);if(id=='risks')return D.risks.filter(R);return[]}
+function openFormAny(id,rec,route){if(GF[id])return openForm(id,rec,route);if(id=='assess')return openAssess(rec&&rec.id);if(id=='report')return openReport(rec&&rec.id);if(id=='ready')return openReady(rec&&rec.id);if(id=='risks')return openRisks(route)}
+function openSaved(route,fid){cur=null;tab('saved');setBar(null);$('#app').classList.remove('locked');
+ if(!route){const rs=[...ROUTES(),'غير محدد'];const all=r=>FORMS.reduce((n,f)=>n+(f.id=='risks'?0:recsOf(f.id,r).length),0);
+  $('#app').innerHTML=`<div class="panel"><h2>📁 السجلات المحفوظة</h2><p class="muted" style="margin-top:-6px">اختر المسار لعرض سجلاته.</p><div class="cards">${rs.filter(r=>r!='غير محدد'||all(r)).map(r=>`<div class="card" onclick="openSaved('${r}')"><span class="n">${all(r)}</span><h3>📍 ${esc(r)}</h3><p>${FORMS.filter(f=>recsOf(f.id,r).length).length} نماذج فيها سجلات</p></div>`).join('')}</div></div>`;window.scrollTo(0,0);return}
+ let h=`<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">📍 ${esc(route)}</h2><button class="btn sm s" onclick="openSaved()">↩ كل المسارات</button></div></div>
+  <div class="cards">${FORMS.map(f=>{const n=recsOf(f.id,route).length;return`<div class="card ${f.id==fid?'sel':''}" onclick="openSaved('${route}','${f.id}')"><span class="n">${n}</span><h3>${f.icon} ${f.no?f.no+'. ':''}${f.title}</h3></div>`}).join('')}</div>`;
+ if(fid){const f=FORMS.find(x=>x.id==fid);const rs=recsOf(fid,route).sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));
+  h+=`<div class="panel" id="flist" style="margin-top:14px"><h2>${f.icon} ${f.title} — ${esc(route)}</h2>${fid=='risks'?`<p class="muted">${rs.length} خطر في هذا المسار.</p><button class="btn sm" onclick="openRisks('${route}')">فتح سجل المخاطر لهذا المسار</button>`:
+  `<div class="list">${rs.length?rs.map(x=>`<div class="row"><div><b>${esc(x.v?.date||x.visitDate||x.date||'')}</b> <span class="muted">${esc(x.v?.sup||x.v?.inc||x.site||x.location||'')}</span></div><div style="display:flex;gap:6px;flex:none">${x.locked?'🔒':''}<button class="btn sm s" onclick="openRec('${fid}','${x.id}')">فتح وتعديل</button><button class="btn sm s" style="color:#c62828;border-color:#c62828" onclick="delRec('${GF[fid]?'forms':fid}','${x.id}').then(()=>openSaved('${route}','${fid}'))">حذف</button></div></div>`).join(''):'<p class="muted">لا توجد سجلات لهذا النموذج في هذا المسار.</p>'}</div>
+  <button class="btn sm" style="margin-top:8px" onclick="newIn('${fid}','${route}')">+ جديد في ${esc(route)}</button>`}</div>`}
+ $('#app').innerHTML=h;if(fid)setTimeout(()=>$('#flist').scrollIntoView({behavior:'smooth'}),50);else window.scrollTo(0,0)}
+function openRec(fid,id){const r=recsOf(fid).find(x=>x.id==id);openFormAny(fid,r)}
+function newIn(fid,route){if(GF[fid])return openForm(fid,null,route);if(fid=='assess'){const a=newAssess();a.site=S.sites.find(s=>routeOf({site:s})==route)||route;return openAssess(a)}
+ if(fid=='report'){const r=newReport();r.location=S.sites.find(s=>routeOf({site:s})==route)||route;return openReport(r)}if(fid=='ready'){const r=newReady();r.site=S.sites.find(s=>routeOf({site:s})==route)||route;return openReady(r)}}
+
 /* ---------------- boot ---------------- */
-(async()=>{await DB.open();const s=await DB.get('S'),d=await DB.get('D');if(s)S={...S,...s};if(d)D={...D,...d};drawEng();home()})();
+(async()=>{await DB.open();const s=await DB.get('S'),d=await DB.get('D');if(s)S={...S,...s};if(d)D={...D,...d};D.forms=D.forms||[];drawEng();home()})();
 </script>
 </body>
 </html>
