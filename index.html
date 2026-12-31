@@ -221,6 +221,12 @@ table.edit td{border:1px solid var(--line);padding:4px;vertical-align:top}
 .gdoc.z3 .gt{font-size:10.5px}.gdoc.z3 .gt td,.gdoc.z3 .gt th{padding:2px 4px}.gdoc.z3 .gph img,.gdoc.z3 .gph .ph0{height:125px}.gdoc.z3 .gsig td{height:76px;line-height:1.7}.gdoc.z3 .ob{font-size:10.5px}.gdoc.z3 .gsec{padding:3px 10px;font-size:13px}.gdoc.z3 .pc>*{margin-bottom:5px}.gdoc.z3 .rh{padding:8px 20px 8px}.gdoc.z3 .rd{height:56px}.gdoc.z3 .rg{height:38px}.gdoc.z3 .rt{font-size:24px}
 .gdoc .pc.solo{display:flex;flex-direction:column;justify-content:center}
 .gdoc .pc.solo .gmin{padding:10px}.gdoc .pc.solo .gmin img{max-height:760px;width:auto;max-width:100%;display:block;margin:0 auto}
+.gt{table-layout:fixed}
+.gz tr:nth-child(odd):not(.gl) td{background:#FBF8F1}
+.gz tr.gl th{background:#0F3D2E!important;color:#fff!important;font-weight:700;border-color:#0F3D2E!important;padding:7px 5px}
+.gz td{vertical-align:middle}
+.gz .gn{font-weight:800;color:#0F3D2E;background:#F3EBDD!important}
+.gt .gv{padding-right:10px}
 .foot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#bf8f00;font-weight:700}
 .pre{white-space:pre-wrap;text-align:right}
 @media(max-width:700px){.top{padding:18px 10px;gap:8px}.top img{height:70px!important;width:auto;max-width:none}.top img#lgG{height:46px!important}.lsep{height:52px}.logos{gap:16px}.top h1{font-size:22px;white-space:nowrap}.top small{font-size:17px}.top .eng{font-size:12.5px}.top .eng b{font-size:15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:12px}.card h3{font-size:15px}.card p{font-size:12px}}
@@ -837,14 +843,16 @@ function cellOut(c,v){if(c.t=='radio')return box(c.o,v,false);if(c.t=='multi')re
 function docGeneric(rec){const f=GF[rec.fid];const blocks=[];
  f.secs.forEach(([ty,a,b])=>{
   if(ty=='h')blocks.push({html:`<div class="gsec">${a}</div>`,keep:1});
-  if(ty=='f'){let cells=[],rows=[];const flush=()=>{if(cells.length){rows.push(`<tr>${cells.join('')}${cells.length<2?'<td class="gl"></td><td></td>':''}</tr>`);cells=[]}};
+  if(ty=='f'){let cells=[],rows=[];const flush=()=>{if(cells.length==2)rows.push(`<tr>${cells.join('')}</tr>`);else if(cells.length==1)rows.push(`<tr>${cells[0].replace('<td class="gv">','<td class="gv" colspan="3">')}</tr>`);cells=[]};
    a.forEach(x=>{const v=x.k=='route'?(rec.v.route||rec.route):rec.v[x.k];const val=x.t=='radio'?box(x.o,v,false):x.t=='multi'?box(x.o,v,true):`<span class="pre">${esc(v??'')}</span>`;
     if(x.w==2||x.t=='area'){flush();rows.push(`<tr><td class="gl">${x.l}</td><td colspan="3" class="gv" style="${x.t=='area'?'height:'+(v?'auto':'70px'):''}">${val}</td></tr>`)}else{cells.push(`<td class="gl">${x.l}</td><td class="gv">${val}</td>`);if(cells.length==2)flush()}});flush();
    rows.forEach(r=>blocks.push({table:'<table class="dt gt"><colgroup><col style="width:19%"><col style="width:31%"><col style="width:19%"><col style="width:31%"></colgroup>',head:'',row:r}))}
   if(ty=='info'){const head=`<tr class="gl">${a.cols.map(c=>`<th>${c}</th>`).join('')}</tr>`;a.rows.forEach(r=>blocks.push({table:'<table class="dt gt">',head,row:`<tr>${r.map((c,i)=>`<td style="${i==0?'font-weight:800;white-space:nowrap':''}">${esc(c)}</td>`).join('')}</tr>`}))}
-  if(ty=='t'){const cols=b.cols;const head=`<tr class="gl"><th style="width:28px">م</th>${cols.map(c=>`<th>${c.l}</th>`).join('')}</tr>`;
+  if(ty=='t'){const cols=b.cols;const wts=cols.map((c,i)=>c.t=='s'?3:c.t=='s2'?2.6:i==0&&!b.rows?2.6:c.t=='radio'?(c.o.join('').length>14?2:1.6):c.t=='multi'?1.8:c.t=='num'?1:c.t=='hijri0'?1.3:1.5);const tw=wts.reduce((a,b)=>a+b,0);
+   const cg=`<colgroup><col style="width:5%">${wts.map(w=>`<col style="width:${(95*w/tw).toFixed(1)}%">`).join('')}</colgroup>`;
+   const head=`<tr class="gl"><th>م</th>${cols.map(c=>`<th>${c.l}</th>`).join('')}</tr>`;
    (rec.t[a]||[]).forEach((row,ri)=>{const r=b.rows?b.rows[ri]:null;const lab=r?(Array.isArray(r)?r[0]:r):'';const fixed=r&&Array.isArray(r)&&typeof r[1]=='string'?r[1]:'';const ov=r&&Array.isArray(r)&&typeof r[1]=='object'?r[1]:{};
-    blocks.push({table:'<table class="dt gt">',head,row:`<tr><td>${ri+1}</td>${cols.map(c=>{if(c.t=='s')return`<td class="it">${esc(lab)}</td>`;if(c.t=='s2')return`<td style="font-size:12.5px">${esc(fixed)}</td>`;const cc=ov[c.k]?{...c,o:ov[c.k]}:c;return`<td>${cellOut(cc,row[c.k])}</td>`}).join('')}</tr>`})})}
+    blocks.push({table:'<table class="dt gt gz">'+cg,head,row:`<tr><td class="gn">${ri+1}</td>${cols.map(c=>{if(c.t=='s')return`<td class="it">${esc(lab)}</td>`;if(c.t=='s2')return`<td style="font-size:12.5px">${esc(fixed)}</td>`;const cc=ov[c.k]?{...c,o:ov[c.k]}:c;return`<td>${cellOut(cc,row[c.k])}</td>`}).join('')}</tr>`})})}
   if(ty=='ph'){for(let i=0;i<rec.photos.length;i+=2)blocks.push({html:`<div class="gph">${rec.photos.slice(i,i+2).map((p,k)=>`<figure><img src="${p.src}"><figcaption><b>${esc(p.tag||('صورة '+(i+k+1)))}</b>${p.cap?' — '+esc(p.cap):''}</figcaption></figure>`).join('')}</div>`});
    if(!rec.photos.length)blocks.push({html:`<div class="gph empty"><figure><div class="ph0">مساحة الصورة</div><figcaption>${esc((a.tags||[])[0]||'صورة')}</figcaption></figure><figure><div class="ph0">مساحة الصورة</div><figcaption>${esc((a.tags||[])[1]||'صورة')}</figcaption></figure></div>`})}
   if(ty=='sig')blocks.push({html:`<table class="dt gt gsig"><tr class="gl">${a.map(r=>`<th>${r}</th>`).join('')}</tr><tr>${a.map(r=>`<td><div>الاسم: <b>${esc(rec.sig[r]||'')}</b></div><div>التوقيع: <span class="sl"></span></div><div>التاريخ: <span class="sl"></span></div></td>`).join('')}</tr></table>`});
