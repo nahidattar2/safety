@@ -607,7 +607,7 @@ function docReady(r){
 }
 
 /* ================= saving, preview, PDF, Drive ================= */
-async function saveRec(kind,obj){obj.updated=new Date().toISOString();const arr=D[kind];const i=arr.findIndex(x=>x.id==obj.id);if(i<0)arr.push(obj);else arr[i]=obj;await persist();toast('تم الحفظ على هذا الجهاز ✓')}
+async function saveRec(kind,obj){obj.updated=new Date().toISOString();const arr=D[kind];const i=arr.findIndex(x=>x.id==obj.id);if(i<0)arr.push(obj);else arr[i]=obj;await persist();toast(ME?'تم الحفظ ✓ — يُرفع إلى حسابك الآن':'تم الحفظ على هذا الجهاز ✓')}
 function fitScale(){const body=$('#ovbody');const w=body.clientWidth-32;document.querySelectorAll('#ovbody .scaler').forEach(s=>{const d=s.firstElementChild;const k=Math.min(1,w/d.offsetWidth);s.style.transform=`scale(${k})`;s.style.transformOrigin='top right';s.style.height=d.offsetHeight*k+16+'px';s.style.width=d.offsetWidth+'px';s.style.marginRight=Math.max(0,(w-d.offsetWidth*k)/2)+'px'})}
 function preview(html,title,obj,kind,land){
  const ov=$('#ov');$('#ovbody').innerHTML=html.replace(/<div class="doc /g,'<div class="scaler"><div class="doc ').replace(/(<\/div>)(?=<div class="scaler"|$)/g,'$1</div>');
@@ -994,16 +994,16 @@ async function pull(){drawSync('⟳ تحميل…');const j=await api('list');US
  if(ME.admin&&srvN==0&&localN>0&&confirm(`يوجد على هذا الجهاز ${localN} سجل غير موجودة في حسابك.\nرفعها إلى حسابك الآن؟`)){SYNC={};await DB.set('S',S);drawSync();schedSync(10);return}
  D=ND;SYNC=NS;await DB.set('D',D);await DB.set('S',S);await DB.set('SY',SYNC);drawSync('✓ متزامن')}
 function schedSync(ms){if(!ME||LOCALONLY)return;clearTimeout(syncT);syncT=setTimeout(syncNow,ms??700)}
-async function syncNow(){if(!ME||LOCALONLY)return;if(syncing){syncAgain=true;return}syncing=true;drawSync('⟳ حفظ…');let err=0;
+let syncShow=false;async function syncNow(){if(!ME||LOCALONLY)return;if(syncing){syncAgain=true;return}syncing=true;drawSync('⟳ حفظ…');let err=0;
  try{const seen={};
   if(ME.admin){const sr={id:'settings',_kind:'settings',fid:'settings',_route:'الكل',S:{manager:S.manager,managerTitle:S.managerTitle,useSign:S.useSign,sites:S.sites,owners:S.owners,routes:S.routes}};
    seen.settings=1;const h=hashOf(sr);if(SYNC.settings!==h){try{await api('save',{record:sr});SYNC.settings=h}catch(e){err++}}}
   for(const k of KINDS)for(const x of (D[k]||[])){if(!x.id)continue;seen[x.id]=1;const h=hashOf(x);if(SYNC[x.id]===h)continue;
    const rec={...x,_kind:k,fid:fidOf(k,x),_route:routeOf(x)};
-   try{const j=await api('save',{record:rec});x._status=j.status;x._owner=j.owner;SYNC[x.id]=h}catch(e){err++;toast('تعذّر الحفظ في الحساب: '+e.message,5000)}}
+   try{const j=await api('save',{record:rec});x._status=j.status;x._owner=j.owner;SYNC[x.id]=h;syncShow=true}catch(e){err++;toast('تعذّر الحفظ في الحساب: '+e.message,5000)}}
   for(const id of Object.keys(SYNC))if(!seen[id]){try{await api('delete',{id})}catch(e){err++;toast('تعذّر الحذف من الحساب: '+e.message,5000)}delete SYNC[id]}
   await DB.set('D',D);await DB.set('SY',SYNC)}catch(e){err++}
- syncing=false;drawSync(err?'⚠️ لم يكتمل الحفظ':'✓ محفوظ في الحساب');if(syncAgain){syncAgain=false;schedSync(300)}}
+ syncing=false;drawSync(err?'⚠️ لم يكتمل الحفظ':'✓ محفوظ في الحساب');if(!err&&syncShow){toast('☁️ تم الحفظ في حسابك ✓');}syncShow=false;if(syncAgain){syncAgain=false;schedSync(300)}}
 
 /* ---------- الاعتماد ---------- */
 function pendingList(){const out=[];KINDS.forEach(k=>(D[k]||[]).forEach(x=>{if(x._status==ST_WAIT)out.push({k,x})}));return out}
