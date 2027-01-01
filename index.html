@@ -249,6 +249,23 @@ table.edit td{border:1px solid var(--line);padding:4px;vertical-align:top}
   @page{margin:0}
   .scaler{transform:none!important;height:auto!important;width:auto!important;margin:0!important}
 }
+
+#gate{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#0F3D2E,#154d3b);display:none;align-items:center;justify-content:center;padding:18px}
+#gate .gbox{background:#F7F5EF;border-radius:18px;border-top:5px solid #B08D57;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 12px 40px #0006}
+#gate .glog{display:flex;align-items:center;justify-content:center;gap:12px;background:#0F3D2E;border-radius:12px;padding:10px;margin-bottom:12px}
+#gate .glog img{height:46px}#gate .glog .lsep{width:1px;height:36px;background:#B08D57}
+#gate h1{margin:6px 0 0;color:#0F3D2E;font-size:22px}#gate .gsub{margin:2px 0 14px;color:#B08D57;font-weight:700}
+#gate .gmsg{font-size:14px;color:#333;margin:0 0 14px}#gate .gmsg.err{color:#c62828;font-weight:700}
+#gate .gbtn{display:flex;justify-content:center;min-height:44px;margin-bottom:10px}
+.who{margin-top:6px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;color:#fff;font-size:12.5px}
+.who button{background:transparent;border:1px solid #B08D57;color:#fff;border-radius:7px;padding:1px 9px;font-size:12px;cursor:pointer}
+.who .syn{opacity:.8;font-size:11.5px}
+.stb{display:inline-block;border-radius:20px;padding:1px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.stb.ok{background:#e3f1e8;color:#1b6b3a}.stb.wait{background:#fff3d6;color:#8a6100}.stb.back{background:#fde7e7;color:#b3261e}
+.panel.pend{border:2px solid #B08D57;background:#fffaf0}
+.cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 12px}
+.ck{display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600}.ck input{width:auto!important}
+.uh{font-size:15px;color:var(--g);margin:14px 0 8px}.lnk{background:none;border:0;color:var(--gold);font-weight:700;cursor:pointer;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -284,7 +301,7 @@ let S={scriptUrl:'',token:'',manager:'م. مروان أحمد بارقعان',ma
  owners:['مدير الأمن والسلامة','إدارة التشغيل','إدارة الصيانة','إدارة المخازن والمستودعات','إدارة الحركة والنقل','الشؤون الإدارية','الموارد البشرية','المالية','مشرف الموقع','المقاول / الطرف الثالث'],
  sites:['مخازن حافلات الترددية – مسار 1','مخازن حافلات الترددية – مسار 2','مخازن حافلات الترددية – مسار 3','محطة قطار المشاعر']};
 let D={assess:[],risks:[],reports:[],ready:[],forms:[]};
-async function persist(){await DB.set('S',S);await DB.set('D',D);drawEng()}
+async function persist(){await DB.set('S',S);await DB.set('D',D);drawEng();schedSync()}
 function drawEng(){const e=document.getElementById('eng');if(e)e.innerHTML=`<b>${esc(S.manager)}</b>`}
 
 /* ---------------- risk logic (from the Excel formula) ---------------- */
@@ -312,11 +329,6 @@ const SECTIONS=[
 const ORDER=it=>it[3]?[it[2],it[1]]:[it[1],it[2]];
 
 /* ---------------- AI + Drive through the person's Apps Script ---------------- */
-async function callScript(payload){
- if(!S.scriptUrl){toast('أضيفي رابط السكربت من «الإعدادات» أولًا');throw new Error('no url')}
- const r=await fetch(S.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...payload,token:S.token})});
- const j=await r.json(); if(!j.ok)throw new Error(j.error||'خطأ'); return j;
-}
 async function ai(prompt){
  toast('✨ جاري التحسين بالذكاء الاصطناعي…',60000);
  try{const j=await callScript({action:'ai',prompt});toast('تم ✓');return j.text.trim()}catch(e){toast('تعذّر: '+e.message,4000);return null}
@@ -330,7 +342,7 @@ async function aiField(el,kind){
 async function blobToB64(b){return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)})}
 async function saveDrive(blob,name,folder,record){
  toast('☁️ جاري الحفظ في Google Drive…',60000);
- try{const j=await callScript({action:'save',folder,name,mime:blob.type,data:await blobToB64(blob),record});toast('تم الحفظ في الدرايف ✓',4000);if(j.url)window.open(j.url,'_blank');return j}catch(e){toast('تعذّر الحفظ: '+e.message,5000)}
+ try{const j=await callScript({action:'file',folder,name,mime:blob.type,data:await blobToB64(blob)});toast('تم الحفظ في الدرايف ✓',4000);if(j.url)window.open(j.url,'_blank');return j}catch(e){toast('تعذّر الحفظ: '+e.message,5000)}
 }
 
 /* ---------------- photos ---------------- */
@@ -350,11 +362,11 @@ function setBar(btns){const b=$('#bar');if(!btns){b.style.display='none';return}
 function home(){
  cur=null;setBar(null);tab('home');$('#app').classList.remove('locked');const nl=[...D.assess,...D.reports,...D.ready,...D.forms].filter(x=>x.locked).length;
  const total=FORMS.reduce((n,f)=>n+(f.id=='risks'?0:recsOf(f.id).length),0);
- $('#app').innerHTML=`
+ $('#app').innerHTML=pendingPanel()+`
  <div class="savedbtn" onclick="openSaved()"><div><b>📁 السجلات المحفوظة</b><span>حسب المسار: مسار 1 · مسار 2 · مسار 3 · محطة قطار المشاعر</span></div><span class="n">${total}</span></div>
  <div class="panel" style="margin-top:14px"><h2>النماذج</h2>
- <div class="flist">${FORMS.map(f=>`<div class="fitem" onclick="openNew('${f.id}')"><span class="fno">${f.no||'+'}</span><span class="ft">${f.icon} ${f.title}</span><span class="fc">${f.id=='risks'?D.risks.length+' خطر':recsOf(f.id).length}</span></div>`).join('')}</div></div>
- <div class="panel"><h2>أدوات</h2><p class="muted">السجلات المعتمدة والمقفولة: <b>${nl}</b> · المحفوظ هنا على هذا الجهاز، والنسخ الرسمية في Google Drive.</p>
+ <div class="flist">${FORMS.filter(f=>canForm(f.id)).map(f=>`<div class="fitem" onclick="openNew('${f.id}')"><span class="fno">${f.no||'+'}</span><span class="ft">${f.icon} ${f.title}</span><span class="fc">${f.id=='risks'?D.risks.length+' خطر':recsOf(f.id).length}</span></div>`).join('')}</div></div>
+ ${ME&&!ME.admin?'':`<div class="panel"><h2>أدوات</h2><p class="muted">السجلات المعتمدة والمقفولة: <b>${nl}</b> · ${ME?'السجلات محفوظة في حسابك وتظهر على أي جهاز تسجّل الدخول منه.':'المحفوظ هنا على هذا الجهاز فقط.'}</p>
  <div class="tools">
   <h5>التجربة</h5>
   <button class="btn gold" onclick="demo()">بيانات تجريبية</button><button class="btn s" style="color:#c62828;border-color:#c62828" onclick="wipe()">مسح التجربة</button>
@@ -363,13 +375,13 @@ function home(){
   <button class="btn s full" style="color:#c62828;border-color:#c62828" onclick="resetAll()">تصفير العدادات وحذف السجلات (عدا سجل المخاطر)</button>
   <h5>الربط</h5>
   <button class="btn full" onclick="openSettings()">الإعدادات والربط مع Google Drive</button>
- </div></div>`;
+ </div></div>`}`;
 }
 function openNew(id){if(GF[id])return openForm(id);if(id=='assess')return openAssess();if(id=='risks')return openRisks();if(id=='report')return openReport();if(id=='ready')return openReady()}
 function reopen(k,id){const f={assess:openAssess,report:openReport,ready:openReady}[k];f(id)}
 function pick(kind,arg,mk){if(arg&&typeof arg=='object')return arg;return (arg&&D[kind].find(x=>x.id==arg))||mk()}
 function tab(t){const ap=document.getElementById('app');if(ap){ap.onclick=null;ap.oninput=null;ap.onchange=null}document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>({home,saved:()=>openSaved(),risks:()=>openRisks(),set:openSettings})[b.dataset.t]());
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>({home,saved:()=>openSaved(),risks:()=>openRisks(),set:openSettings,users:openUsers})[b.dataset.t]());
 function lockUI(kind,obj){if(obj.locked){$('#app').classList.add('locked');$('#app').insertAdjacentHTML('afterbegin',`<div class="lockbar">🔒 هذا السجل معتمد ومقفول — اضغطي «فتح» للتعديل</div>`)}else $('#app').classList.remove('locked')}
 async function toggleLock(kind,obj,reopenFn){if(!obj.locked&&!confirm('اعتماد وقفل هذا السجل؟ لن يمكن تعديله إلا بعد فتحه.'))return;obj.locked=!obj.locked;await saveRec(kind,obj);reopenFn(obj)}
 function sitesDL(){return`<datalist id="sitesDL">${S.sites.map(s=>`<option value="${esc(s)}">`).join('')}</datalist>`}
@@ -628,15 +640,14 @@ function openSettings(){
  cur=null;tab('set');$('#app').classList.remove('locked');
  $('#app').innerHTML=`<div class="panel"><h2>⚙️ الربط مع Google Drive والذكاء الاصطناعي</h2>
  <p class="muted">يُنشر «السكربت» من حساب Google الخاص بصاحب المنصة؛ فتُحفظ الملفات في الدرايف الخاص به، ويعمل الذكاء الاصطناعي بمفتاح Gemini المحفوظ داخل السكربت (لا يظهر في الصفحة).</p>
- <div class="grid"><div style="grid-column:1/-1"><label>رابط تطبيق الويب (Apps Script)</label><input id="su" dir="ltr" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(S.scriptUrl)}"></div>
- <div><label>رمز الدخول (نفس TOKEN في السكربت)</label><input id="tk" dir="ltr" value="${esc(S.token)}"></div></div>
- <button class="btn sm" style="margin-top:8px" onclick="testConn()">🔌 اختبار الاتصال</button></div>
- <div class="panel"><h2>بيانات التقارير</h2><div class="grid"><div><label>المسمى</label><input id="mt" value="${esc(S.managerTitle)}"></div><div><label>الاسم</label><input id="mn" value="${esc(S.manager)}"></div><div><label><input type="checkbox" id="us" ${S.useSign?'checked':''} style="width:auto"> إظهار التوقيع في تقرير الجاهزية</label></div></div>
+ <p>${ME?`متصل بحساب <b dir="ltr">${esc(ME.email)}</b> — ${ME.admin?'المدير':'موظف'}`:'غير مسجّل الدخول'}</p>
+  <button class="btn sm" style="margin-top:8px" onclick="testConn()">🔌 اختبار الاتصال</button> ${ME&&ME.admin?'<button class="btn sm gold" onclick="openUsers()">👥 الموظفون والصلاحيات</button>':''}</div>
+  <div class="panel"><h2>بيانات التقارير</h2><div class="grid"><div><label>المسمى</label><input id="mt" value="${esc(S.managerTitle)}"></div><div><label>الاسم</label><input id="mn" value="${esc(S.manager)}"></div><div><label><input type="checkbox" id="us" ${S.useSign?'checked':''} style="width:auto"> إظهار التوقيع في تقرير الجاهزية</label></div></div>
  <div class="grid" style="margin-top:8px"><div><label>المواقع (كل موقع في سطر)</label><textarea id="ss">${esc(S.sites.join('\n'))}</textarea></div><div><label>مُلّاك المخاطر (كل مالك في سطر)</label><textarea id="ow">${esc(S.owners.join('\n'))}</textarea></div></div></div>
  <div class="panel"><h2>نسخة احتياطية</h2><button class="btn sm s" onclick="backup()">⬇️ تنزيل نسخة احتياطية</button> <label class="btn sm s" style="display:inline-block">⬆️ استرجاع<input type="file" accept=".json" style="display:none" onchange="restore(this.files[0])"></label> <button class="btn sm gold" onclick="backupDrive()">☁️ نسخة احتياطية في الدرايف</button></div>`;
- setBar([['🏠 الرئيسية','s',home],['💾 حفظ الإعدادات','',async()=>{S.scriptUrl=$('#su').value.trim();S.token=$('#tk').value.trim();S.managerTitle=$('#mt').value;S.manager=$('#mn').value;S.useSign=$('#us').checked;S.sites=$('#ss').value.split('\n').map(x=>x.trim()).filter(Boolean);S.owners=$('#ow').value.split('\n').map(x=>x.trim()).filter(Boolean);await persist();toast('تم حفظ الإعدادات ✓')}]]);
+ setBar([['🏠 الرئيسية','s',home],['💾 حفظ الإعدادات','',async()=>{S.managerTitle=$('#mt').value;S.manager=$('#mn').value;S.useSign=$('#us').checked;S.sites=$('#ss').value.split('\n').map(x=>x.trim()).filter(Boolean);S.owners=$('#ow').value.split('\n').map(x=>x.trim()).filter(Boolean);await persist();toast('تم حفظ الإعدادات ✓')}]]);
 }
-async function testConn(){S.scriptUrl=$('#su').value.trim();S.token=$('#tk').value.trim();try{const j=await callScript({action:'ping'});toast('✓ متصل — الدرايف: '+(j.folder||'')+(j.ai?' — الذكاء الاصطناعي مفعّل':' — أضيفي مفتاح Gemini'),5000)}catch(e){toast('✗ '+e.message,5000)}}
+async function testConn(){try{const j=await callScript({action:'me'});toast('✓ متصل — '+j.me.email+(j.me.admin?' (المدير)':''),5000)}catch(e){toast('✗ '+e.message,5000)}}
 function backup(){dl(new Blob([JSON.stringify({S,D})],{type:'application/json'}),'نسخة منصة السلامة '+today()+'.json')}
 async function backupDrive(){await saveDrive(new Blob([JSON.stringify({S,D})],{type:'application/json'}),'نسخة احتياطية '+today()+'.json','نسخ احتياطية')}
 async function restore(f){if(!f)return;try{const j=JSON.parse(await f.text());if(j.S)S=j.S;if(j.D)D=j.D;await persist();toast('تم الاسترجاع ✓');home()}catch(e){toast('ملف غير صالح')}}
@@ -654,10 +665,10 @@ async function demo(){const site=S.sites[0];
  const f12=newForm('f12','مسار 2');f12.demo=1;f12.v.loc='بوابة 3 – ساحة الانتظار';f12.v.esc='P2';f12.v.by='خالد العتيبي';f12.v.desc='عطل في لوحة إنذار الحريق بالمبنى الإداري';f12.v.imp='لا توجد إصابات';f12.v.tn='09:10';f12.v.tc='10:30';f12.v.act='• عزل اللوحة وإبلاغ الصيانة\n• تكليف مراقب حريق مؤقت';f12.v.ev=['محضر'];f12.updated=new Date().toISOString();D.forms.push(f12)}
  await persist();toast('أُضيفت بيانات تجريبية ✓');home()}
 const KMAP={assess:'assess',report:'reports',reports:'reports',ready:'ready',forms:'forms'};
-async function delRec(k,id){const kind=KMAP[k],arr=D[kind],i=arr.findIndex(x=>x.id==id);if(i<0){toast('هذا السجل غير محفوظ بعد');return}const x=arr[i];
- if(!confirm(`حذف «${x.site||x.location||'سجل'}»${x.locked?' (معتمد ومقفول)':''} نهائيًا من هذا الجهاز؟\nلا يمكن التراجع، والنسخ المحفوظة في الدرايف لا تتأثر.`))return;
+async function delRec(k,id){const kind=KMAP[k],arr=D[kind],i=arr.findIndex(x=>x.id==id);if(i<0){toast('هذا السجل غير محفوظ بعد');return}const x=arr[i];if(ME&&!ME.admin&&x._status==ST_OK){toast('السجل معتمد — لا يمكن حذفه إلا من المدير',4000);return}
+ if(!confirm(`حذف «${x.site||x.location||'سجل'}»${x.locked?' (معتمد ومقفول)':''} نهائيًا${ME?' من حسابك وكل الأجهزة':' من هذا الجهاز'}؟\nلا يمكن التراجع، والنسخ المحفوظة في الدرايف لا تتأثر.`))return;
  arr.splice(i,1);await persist();toast('تم الحذف ✓');home()}
-async function resetAll(){if(!confirm('سيتم حذف كل الاستمارات والتقارير والنماذج من هذا الجهاز، وتصفير العدادات.\nسجل المخاطر لن يُحذف.\nالإعدادات والنسخ المحفوظة في الدرايف لا تتأثر.\n\nهل تريد المتابعة؟'))return;
+async function resetAll(){if(!confirm('سيتم حذف كل الاستمارات والتقارير والنماذج '+(ME?'من حسابك وكل الأجهزة':'من هذا الجهاز')+'، وتصفير العدادات.\nسجل المخاطر لن يُحذف.\nالإعدادات والنسخ المحفوظة في الدرايف لا تتأثر.\n\nهل تريد المتابعة؟'))return;
  if(prompt('للتأكيد اكتب كلمة: تصفير')!=='تصفير'){toast('لم يتم التصفير');return}
  D={assess:[],risks:D.risks,reports:[],ready:[],forms:[]};await persist();toast('تم تصفير العدادات ✓ — سجل المخاطر محفوظ كما هو');home()}
 async function wipe(){if(!confirm('مسح البيانات التجريبية فقط؟ (اضغطي إلغاء ثم استخدمي الإعدادات لمسح الكل)'))return;for(const k of ['assess','risks','reports','ready','forms'])D[k]=(D[k]||[]).filter(x=>!x.demo);await persist();toast('تم مسح التجربة ✓');home()}
@@ -897,21 +908,156 @@ function recsOf(id,route){const R=x=>!route||routeOf(x)==route;
  if(GF[id])return(D.forms||[]).filter(x=>x.fid==id&&R(x));if(id=='assess')return D.assess.filter(R);if(id=='report')return D.reports.filter(R);if(id=='ready')return D.ready.filter(R);if(id=='risks')return D.risks.filter(R);return[]}
 function openFormAny(id,rec,route){if(GF[id])return openForm(id,rec,route);if(id=='assess')return openAssess(rec&&rec.id);if(id=='report')return openReport(rec&&rec.id);if(id=='ready')return openReady(rec&&rec.id);if(id=='risks')return openRisks(route)}
 function openSaved(route,fid){cur=null;tab('saved');setBar(null);$('#app').classList.remove('locked');
- if(!route){const rs=[...ROUTES(),'غير محدد'];const all=r=>FORMS.reduce((n,f)=>n+(f.id=='risks'?0:recsOf(f.id,r).length),0);
+ if(!route){const rs=[...ROUTES(),'غير محدد'].filter(canRoute);const all=r=>FORMS.reduce((n,f)=>n+(f.id=='risks'?0:recsOf(f.id,r).length),0);
   $('#app').innerHTML=`<div class="panel"><h2>📁 السجلات المحفوظة</h2><p class="muted" style="margin-top:-6px">اختر المسار لعرض سجلاته.</p><div class="cards">${rs.filter(r=>r!='غير محدد'||all(r)).map(r=>`<div class="card" onclick="openSaved('${r}')"><span class="n">${all(r)}</span><h3>📍 ${esc(r)}</h3><p>${FORMS.filter(f=>recsOf(f.id,r).length).length} نماذج فيها سجلات</p></div>`).join('')}</div></div>`;window.scrollTo(0,0);return}
  let h=`<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">📍 ${esc(route)}</h2><button class="btn sm s" onclick="openSaved()">↩ كل المسارات</button></div></div>
-  <div class="cards">${FORMS.map(f=>{const n=recsOf(f.id,route).length;return`<div class="card ${f.id==fid?'sel':''}" onclick="openSaved('${route}','${f.id}')"><span class="n">${n}</span><h3>${f.icon} ${f.no?f.no+'. ':''}${f.title}</h3></div>`}).join('')}</div>`;
+  <div class="cards">${FORMS.filter(f=>canForm(f.id)).map(f=>{const n=recsOf(f.id,route).length;return`<div class="card ${f.id==fid?'sel':''}" onclick="openSaved('${route}','${f.id}')"><span class="n">${n}</span><h3>${f.icon} ${f.no?f.no+'. ':''}${f.title}</h3></div>`}).join('')}</div>`;
  if(fid){const f=FORMS.find(x=>x.id==fid);const rs=recsOf(fid,route).sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));
   h+=`<div class="panel" id="flist" style="margin-top:14px"><h2>${f.icon} ${f.title} — ${esc(route)}</h2>${fid=='risks'?`<p class="muted">${rs.length} خطر في هذا المسار.</p><button class="btn sm" onclick="openRisks('${route}')">فتح سجل المخاطر لهذا المسار</button>`:
-  `<div class="list">${rs.length?rs.map(x=>`<div class="row"><div><b>${esc(x.v?.date||x.visitDate||x.date||'')}</b> <span class="muted">${esc(x.v?.sup||x.v?.inc||x.site||x.location||'')}</span></div><div style="display:flex;gap:6px;flex:none">${x.locked?'🔒':''}<button class="btn sm s" onclick="openRec('${fid}','${x.id}')">فتح وتعديل</button><button class="btn sm s" style="color:#c62828;border-color:#c62828" onclick="delRec('${GF[fid]?'forms':fid}','${x.id}').then(()=>openSaved('${route}','${fid}'))">حذف</button></div></div>`).join(''):'<p class="muted">لا توجد سجلات لهذا النموذج في هذا المسار.</p>'}</div>
+  `<div class="list">${rs.length?rs.map(x=>`<div class="row"><div><b>${esc(x.v?.date||x.visitDate||x.date||'')}</b> <span class="muted">${esc(x.v?.sup||x.v?.inc||x.site||x.location||'')}</span></div><div style="display:flex;gap:6px;flex:none;align-items:center">${stBadge(x)}${x.locked?'🔒':''}<button class="btn sm s" onclick="openRec('${fid}','${x.id}')">فتح وتعديل</button><button class="btn sm s" style="color:#c62828;border-color:#c62828" onclick="delRec('${GF[fid]?'forms':fid}','${x.id}').then(()=>openSaved('${route}','${fid}'))">حذف</button></div></div>`).join(''):'<p class="muted">لا توجد سجلات لهذا النموذج في هذا المسار.</p>'}</div>
   <button class="btn sm" style="margin-top:8px" onclick="newIn('${fid}','${route}')">+ جديد في ${esc(route)}</button>`}</div>`}
  $('#app').innerHTML=h;if(fid)setTimeout(()=>$('#flist').scrollIntoView({behavior:'smooth'}),50);else window.scrollTo(0,0)}
 function openRec(fid,id){const r=recsOf(fid).find(x=>x.id==id);openFormAny(fid,r)}
 function newIn(fid,route){if(GF[fid])return openForm(fid,null,route);if(fid=='assess'){const a=newAssess();a.site=S.sites.find(s=>routeOf({site:s})==route)||route;return openAssess(a)}
  if(fid=='report'){const r=newReport();r.location=S.sites.find(s=>routeOf({site:s})==route)||route;return openReport(r)}if(fid=='ready'){const r=newReady();r.site=S.sites.find(s=>routeOf({site:s})==route)||route;return openReady(r)}}
 
+/* ================= CLOUD: تسجيل الدخول بحساب Google + المزامنة + الصلاحيات ================= */
+const CLOUD={url:'https://script.google.com/macros/s/AKfycbwjwY5Pg3pDiVwAtwVd1bJpOS6X69bJ6gfjewTGkWQnVcw-dRqQ1HxdiA3nWiSvhjl-bw/exec',
+ cid:'767267679178-n64mf85v0gm2jee7j1267268i3cros40.apps.googleusercontent.com'};
+let ME=null,TOKEN=null,SYNC={},USERS=[],LOCALONLY=false,syncT=null,syncing=false,syncAgain=false,tokWait=[];
+const KINDS=['assess','risks','reports','ready','forms'];
+const ST_OK='معتمد',ST_WAIT='بانتظار الاعتماد',ST_BACK='مُعاد للتعديل';
+function fidOf(k,x){return k=='forms'?x.fid:k=='reports'?'report':k}
+function kindOfFid(f){return f=='report'?'reports':(f=='assess'||f=='risks'||f=='ready')?f:'forms'}
+function jwt(t){try{const p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(p))))}catch(e){return{}}}
+function canForm(f){return !ME||ME.admin||ME.forms.includes('*')||ME.forms.includes(f)}
+function canRoute(r){return !ME||ME.admin||ME.routes.includes('*')||ME.routes.includes(r)}
+function hashOf(o){const c={...o};delete c._status;delete c._owner;delete c._note;return JSON.stringify(c)}
+function stBadge(x){if(!ME||!x._status)return'';const c=x._status==ST_OK?'ok':x._status==ST_WAIT?'wait':'back';
+ return `<span class="stb ${c}" title="${esc(x._note||'')}">${esc(x._status)}${ME.admin&&x._owner&&x._owner!=ME.email?' · '+esc(x._owner.split('@')[0]):''}</span>`}
+
+/* ---------- الاتصال بالخادم ---------- */
+function getToken(){
+ if(TOKEN&&(jwt(TOKEN).exp||0)*1000>Date.now()+90000)return Promise.resolve(TOKEN);
+ return new Promise((res,rej)=>{tokWait.push({res,rej});
+  try{google.accounts.id.prompt(n=>{if(n.isNotDisplayed&&n.isNotDisplayed()||n.isSkippedMoment&&n.isSkippedMoment())showGate('انتهت الجلسة — سجّل الدخول مرة أخرى')})}
+  catch(e){showGate('سجّل الدخول للمتابعة')}})}
+async function api(action,data){
+ const tk=await getToken();
+ const r=await fetch(CLOUD.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...(data||{}),action,idToken:tk})});
+ const j=await r.json();
+ if(!j.ok){if(/الجلسة|سجّل الدخول/.test(j.error||'')){TOKEN=null;try{localStorage.removeItem('gtok')}catch(e){}}throw new Error(j.error||'خطأ في الخادم')}
+ return j}
+async function callScript(payload){const {action,...rest}=payload;if(LOCALONLY||!ME){toast('سجّل الدخول بحساب Google أولًا');throw new Error('غير مسجّل')}return api(action,rest)}
+
+/* ---------- شاشة الدخول ---------- */
+function showGate(msg,err){let g=$('#gate');
+ if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}
+ g.innerHTML=`<div class="gbox"><div class="glog"><img src="${$('#lgD')?.src||''}" alt=""><span class="lsep"></span><img src="${$('#lgG')?.src||''}" alt=""></div>
+ <h1>منصة الأمن والسلامة</h1><p class="gsub">شركة دلة لنقل الحجاج</p>
+ <p class="gmsg ${err?'err':''}">${esc(msg||'سجّل الدخول بحساب Google للوصول إلى سجلاتك من أي جهاز')}</p>
+ <div id="gbtn" class="gbtn"></div>
+ ${err?'<button class="btn sm s" onclick="switchAcc()">الدخول بحساب آخر</button>':''}
+ <div id="goff"></div></div>`;
+ g.style.display='flex';
+ try{google.accounts.id.renderButton($('#gbtn'),{theme:'filled_blue',size:'large',text:'signin_with',shape:'pill',locale:'ar',width:260})}catch(e){}
+ clearTimeout(showGate._t);showGate._t=setTimeout(()=>{if(!window.google?.accounts?.id&&$('#goff'))$('#goff').innerHTML=`<p class="muted" style="font-size:12.5px">تعذّر الوصول إلى Google من هذا الجهاز.</p><button class="btn sm s" onclick="useLocal()">المتابعة على هذا الجهاز فقط</button>`},7000)}
+function hideGate(){const g=$('#gate');if(g)g.style.display='none'}
+function switchAcc(){try{google.accounts.id.disableAutoSelect()}catch(e){}TOKEN=null;try{localStorage.removeItem('gtok')}catch(e){}showGate()}
+function useLocal(){LOCALONLY=true;ME=null;hideGate();drawWho();home();toast('تعمل الآن على هذا الجهاز فقط — بدون مزامنة',4000)}
+
+function onCred(resp){TOKEN=resp.credential;try{localStorage.setItem('gtok',TOKEN)}catch(e){}
+ const w=tokWait;tokWait=[];w.forEach(p=>p.res(TOKEN));if(!ME)login()}
+async function login(){const g=$('#gate');if(g&&g.style.display!='none'){const m=g.querySelector('.gmsg');if(m){m.className='gmsg';m.textContent='جاري التحقق من الحساب…'}}
+ try{const j=await api('me');ME=j.me;LOCALONLY=false;hideGate();drawWho();await pull();tabsForRole();home();toast('أهلًا '+(ME.name||ME.email)+' ✓')}
+ catch(e){ME=null;showGate(e.message,true)}}
+async function logout(){if(!confirm('تسجيل الخروج من هذا الجهاز؟ ستبقى سجلاتك محفوظة في الحساب.'))return;
+ try{google.accounts.id.disableAutoSelect()}catch(e){}
+ ME=null;TOKEN=null;SYNC={};USERS=[];try{localStorage.removeItem('gtok')}catch(e){}
+ D={assess:[],risks:[],reports:[],ready:[],forms:[]};await DB.set('D',D);await DB.set('SY',SYNC);drawWho();tabsForRole();home();showGate('تم تسجيل الخروج')}
+
+function drawWho(){let w=$('#who');if(!w){w=document.createElement('div');w.id='who';w.className='who';$('header.top .t').appendChild(w)}
+ w.innerHTML=ME?`<span>${ME.admin?'👑 المدير':'👤 موظف'}: ${esc(ME.name||ME.email)}</span><span id="syn" class="syn"></span><button onclick="logout()">خروج</button>`
+  :LOCALONLY?`<span>على هذا الجهاز فقط</span><button onclick="LOCALONLY=false;showGate()">تسجيل الدخول</button>`:''}
+function drawSync(t){const s=$('#syn');if(s)s.textContent=t||''}
+function tabsForRole(){const n=$('#tabs');let b=n.querySelector('[data-t="users"]');
+ if(ME&&ME.admin){if(!b){b=document.createElement('button');b.dataset.t='users';b.textContent='👥 الموظفون';b.onclick=openUsers;n.insertBefore(b,n.querySelector('[data-t="set"]'))}}
+ else if(b)b.remove();
+ const s=n.querySelector('[data-t="set"]');if(s)s.style.display=(ME&&!ME.admin)?'none':''}
+
+/* ---------- المزامنة ---------- */
+async function pull(){drawSync('⟳ تحميل…');const j=await api('list');USERS=j.users||[];
+ const ND={assess:[],risks:[],reports:[],ready:[],forms:[]},NS={};
+ (j.records||[]).forEach(r=>{const k=r._kind;if(k=='settings'){if(r.S)S={...S,...r.S};NS[r.id]=hashOf(r);return}
+  if(!ND[k])return;delete r._kind;ND[k].push(r);NS[r.id]=hashOf(r)});
+ const localN=KINDS.reduce((n,k)=>n+(D[k]||[]).length,0),srvN=(j.records||[]).filter(r=>r._kind!='settings').length;
+ if(ME.admin&&srvN==0&&localN>0&&confirm(`يوجد على هذا الجهاز ${localN} سجل غير موجودة في حسابك.\nرفعها إلى حسابك الآن؟`)){SYNC={};await DB.set('S',S);drawSync();schedSync(10);return}
+ D=ND;SYNC=NS;await DB.set('D',D);await DB.set('S',S);await DB.set('SY',SYNC);drawSync('✓ متزامن')}
+function schedSync(ms){if(!ME||LOCALONLY)return;clearTimeout(syncT);syncT=setTimeout(syncNow,ms??700)}
+async function syncNow(){if(!ME||LOCALONLY)return;if(syncing){syncAgain=true;return}syncing=true;drawSync('⟳ حفظ…');let err=0;
+ try{const seen={};
+  if(ME.admin){const sr={id:'settings',_kind:'settings',fid:'settings',_route:'الكل',S:{manager:S.manager,managerTitle:S.managerTitle,useSign:S.useSign,sites:S.sites,owners:S.owners,routes:S.routes}};
+   seen.settings=1;const h=hashOf(sr);if(SYNC.settings!==h){try{await api('save',{record:sr});SYNC.settings=h}catch(e){err++}}}
+  for(const k of KINDS)for(const x of (D[k]||[])){if(!x.id)continue;seen[x.id]=1;const h=hashOf(x);if(SYNC[x.id]===h)continue;
+   const rec={...x,_kind:k,fid:fidOf(k,x),_route:routeOf(x)};
+   try{const j=await api('save',{record:rec});x._status=j.status;x._owner=j.owner;SYNC[x.id]=h}catch(e){err++;toast('تعذّر الحفظ في الحساب: '+e.message,5000)}}
+  for(const id of Object.keys(SYNC))if(!seen[id]){try{await api('delete',{id})}catch(e){err++;toast('تعذّر الحذف من الحساب: '+e.message,5000)}delete SYNC[id]}
+  await DB.set('D',D);await DB.set('SY',SYNC)}catch(e){err++}
+ syncing=false;drawSync(err?'⚠️ لم يكتمل الحفظ':'✓ محفوظ في الحساب');if(syncAgain){syncAgain=false;schedSync(300)}}
+
+/* ---------- الاعتماد ---------- */
+function pendingList(){const out=[];KINDS.forEach(k=>(D[k]||[]).forEach(x=>{if(x._status==ST_WAIT)out.push({k,x})}));return out}
+function pendingPanel(){if(!ME||!ME.admin)return'';const p=pendingList();if(!p.length)return'';
+ return `<div class="panel pend"><h2>⏳ بانتظار اعتمادك (${p.length})</h2><div class="list">${p.map(({k,x})=>{const f=fidOf(k,x),F=FORMS.find(y=>y.id==f)||{};
+  return `<div class="row"><div><b>${F.icon||''} ${esc(F.title||f)}</b> <span class="muted">${esc(routeOf(x))} · ${esc((x._owner||'').split('@')[0])} · ${esc((x.updated||'').slice(0,10))}</span></div>
+  <div style="display:flex;gap:6px;flex:none"><button class="btn sm s" onclick="openPend('${k}','${x.id}')">فتح</button><button class="btn sm" onclick="review('${k}','${x.id}','${ST_OK}')">اعتماد ✓</button><button class="btn sm s" style="color:#b26a00;border-color:#b26a00" onclick="review('${k}','${x.id}','${ST_BACK}')">إعادة للتعديل</button></div></div>`}).join('')}</div></div>`}
+function openPend(k,id){const x=D[k].find(y=>y.id==id);if(!x)return;if(k=='risks')return openRisks(routeOf(x));openRec(fidOf(k,x),id)}
+async function review(k,id,st){const x=D[k].find(y=>y.id==id);if(!x)return;let note='';
+ if(st==ST_BACK){note=prompt('ملاحظة للموظف (ما المطلوب تعديله؟):','');if(note===null)return}
+ try{await api('review',{id,status:st,note});x._status=st;x._note=note;await DB.set('D',D);toast(st==ST_OK?'تم الاعتماد ✓':'أُعيد للموظف ✓');home()}catch(e){toast('تعذّر: '+e.message,5000)}}
+
+/* ---------- صفحة الموظفين والصلاحيات (للمدير) ---------- */
+async function openUsers(){if(!ME||!ME.admin)return;cur=null;tab('users');setBar(null);$('#app').classList.remove('locked');
+ $('#app').innerHTML='<div class="panel"><p class="muted">جاري التحميل…</p></div>';
+ try{const j=await api('users');USERS=j.users||[]}catch(e){toast(e.message,5000)}
+ const fname=f=>{const F=FORMS.find(y=>y.id==f);return F?(F.no?F.no+'. ':'')+F.title:f};
+ $('#app').innerHTML=`<div class="panel"><h2>👥 الموظفون والصلاحيات</h2>
+ <p class="muted" style="margin-top:-6px">أضف بريد Gmail للموظف، وحدد النماذج والمسارات التي تظهر له. ما يحفظه الموظف يصلك «بانتظار الاعتماد».</p>
+ <div class="list">${USERS.length?USERS.map(u=>`<div class="row"><div><b>${esc(u.name||u.email)}</b> <span class="muted" dir="ltr">${esc(u.email)}</span><br>
+ <span class="stb ${u.active?'ok':'back'}">${u.active?'مفعّل':'موقوف'}</span> <span class="muted" style="font-size:12px">النماذج: ${u.forms.includes('*')?'الكل':u.forms.length} · المسارات: ${u.routes.includes('*')?'الكل':esc(u.routes.join('، '))}</span></div>
+ <div style="display:flex;gap:6px;flex:none"><button class="btn sm s" onclick="editUser('${esc(u.email)}')">تعديل</button><button class="btn sm s" style="color:#c62828;border-color:#c62828" onclick="delUser('${esc(u.email)}')">حذف</button></div></div>`).join(''):'<p class="muted">لم تُضف موظفين بعد.</p>'}</div>
+ <button class="btn" style="margin-top:10px" onclick="editUser()">+ إضافة موظف</button></div><div id="uedit"></div>`}
+function editUser(email){const u=USERS.find(x=>x.email==email)||{email:'',name:'',active:true,forms:[],routes:[]};
+ const fs=FORMS.map(f=>`<label class="ck"><input type="checkbox" name="uf" value="${f.id}" ${u.forms.includes(f.id)||u.forms.includes('*')?'checked':''}> ${f.no?f.no+'. ':''}${esc(f.title)}</label>`).join('');
+ const rs=ROUTES().map(r=>`<label class="ck"><input type="checkbox" name="ur" value="${esc(r)}" ${u.routes.includes(r)||u.routes.includes('*')?'checked':''}> ${esc(r)}</label>`).join('');
+ $('#uedit').innerHTML=`<div class="panel"><h2>${email?'تعديل صلاحيات':'إضافة موظف'}</h2>
+ <div class="grid"><div><label>البريد (Gmail)</label><input id="ue" dir="ltr" value="${esc(u.email)}" ${email?'readonly':''} placeholder="name@gmail.com"></div><div><label>الاسم</label><input id="un" value="${esc(u.name)}"></div>
+ <div><label class="ck"><input type="checkbox" id="ua" ${u.active?'checked':''}> الحساب مفعّل</label></div></div>
+ <h3 class="uh">النماذج المسموحة <button class="lnk" onclick="document.querySelectorAll('[name=uf]').forEach(c=>c.checked=true)">تحديد الكل</button> <button class="lnk" onclick="document.querySelectorAll('[name=uf]').forEach(c=>c.checked=false)">إلغاء</button></h3><div class="cks">${fs}</div>
+ <h3 class="uh">المسارات المسموحة <button class="lnk" onclick="document.querySelectorAll('[name=ur]').forEach(c=>c.checked=true)">تحديد الكل</button></h3><div class="cks">${rs}</div>
+ <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" onclick="saveUser()">💾 حفظ</button><button class="btn s" onclick="$('#uedit').innerHTML=''">إلغاء</button></div></div>`;
+ $('#uedit').scrollIntoView({behavior:'smooth'})}
+async function saveUser(){const v=n=>[...document.querySelectorAll(`[name=${n}]:checked`)].map(c=>c.value);
+ let forms=v('uf'),routes=v('ur');if(forms.length==FORMS.length)forms=['*'];if(routes.length==ROUTES().length)routes=['*'];
+ const u={email:$('#ue').value.trim().toLowerCase(),name:$('#un').value.trim(),active:$('#ua').checked,forms,routes};
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(u.email)){toast('اكتب بريدًا صحيحًا');return}
+ if(!forms.length||!routes.length){toast('اختر نموذجًا ومسارًا واحدًا على الأقل');return}
+ try{const j=await api('saveUser',{user:u});USERS=j.users;toast('تم حفظ صلاحيات '+(u.name||u.email)+' ✓');openUsers()}catch(e){toast('تعذّر: '+e.message,5000)}}
+async function delUser(email){if(!confirm('حذف الموظف '+email+'؟ لن يستطيع الدخول بعدها، وتبقى سجلاته محفوظة.'))return;
+ try{const j=await api('delUser',{email});USERS=j.users;toast('تم الحذف ✓');openUsers()}catch(e){toast('تعذّر: '+e.message,5000)}}
+
+/* ---------- التشغيل ---------- */
+function cloudBoot(){let t=null;try{t=localStorage.getItem('gtok')}catch(e){}
+ if(t&&(jwt(t).exp||0)*1000>Date.now()+90000)TOKEN=t;
+ if(!TOKEN)showGate();
+ const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
+ s.onload=()=>{google.accounts.id.initialize({client_id:CLOUD.cid,callback:onCred,auto_select:true,cancel_on_tap_outside:false,use_fedcm_for_prompt:true,itp_support:true});
+  if(TOKEN)login();else{showGate();try{google.accounts.id.prompt()}catch(e){}}};
+ s.onerror=()=>{if(TOKEN)login();else showGate('تعذّر تحميل تسجيل الدخول من Google',false)};
+ document.head.appendChild(s)}
+
 /* ---------------- boot ---------------- */
-(async()=>{await DB.open();const s=await DB.get('S'),d=await DB.get('D');if(s)S={...S,...s};if(d)D={...D,...d};D.forms=D.forms||[];drawEng();home()})();
+(async()=>{await DB.open();const s=await DB.get('S'),d=await DB.get('D');if(s)S={...S,...s};if(d)D={...D,...d};D.forms=D.forms||[];SYNC=(await DB.get('SY'))||{};drawEng();home();cloudBoot()})();
 </script>
 </body>
 </html>
