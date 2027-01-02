@@ -977,9 +977,9 @@ async function logout(){if(!confirm('تسجيل الخروج من هذا الج�
  D={assess:[],risks:[],reports:[],ready:[],forms:[]};await DB.set('D',D);await DB.set('SY',SYNC);drawWho();tabsForRole();home();showGate('تم تسجيل الخروج')}
 
 function drawWho(){let w=$('#who');if(!w){w=document.createElement('div');w.id='who';w.className='who';$('header.top .t').appendChild(w)}
- w.innerHTML=ME?`<span>${ME.admin?'👑 المدير':'👤 موظف'}: ${esc(ME.name||ME.email)}</span><span id="syn" class="syn"></span><button onclick="logout()">خروج</button>`
+ w.innerHTML=ME?`<span id="syn" class="syn"></span><button onclick="logout()" title="${esc(ME.email)}">خروج</button>`
   :LOCALONLY?`<span>على هذا الجهاز فقط</span><button onclick="LOCALONLY=false;showGate()">تسجيل الدخول</button>`:''}
-function drawSync(t){const s=$('#syn');if(s)s.textContent=t||''}
+function drawSync(t){const s=$('#syn');if(s)s.textContent=(t&&t.indexOf('⚠️')==0)?t:''}
 function tabsForRole(){const n=$('#tabs');let b=n.querySelector('[data-t="users"]');
  if(ME&&ME.admin){if(!b){b=document.createElement('button');b.dataset.t='users';b.textContent='👥 الموظفون';b.onclick=openUsers;n.insertBefore(b,n.querySelector('[data-t="set"]'))}}
  else if(b)b.remove();
